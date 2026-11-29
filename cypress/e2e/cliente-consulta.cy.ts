@@ -90,7 +90,7 @@ describe('Suíte E2E: Consulta de Clientes — RunWay (RF0024 / RNF0011)', () =>
 
     return cy.request({
       method: 'POST',
-      url: 'http://localhost:5035/api/clientes',
+      url: 'http://localhost:5036/api/clientes',
       body: {
         nome,
         email,
@@ -151,7 +151,7 @@ describe('Suíte E2E: Consulta de Clientes — RunWay (RF0024 / RNF0011)', () =>
   function inativarClienteApi(codigo: string) {
     return cy.request({
       method: 'PATCH',
-      url: `http://localhost:5035/api/clientes/${encodeURIComponent(codigo)}/inativar`
+      url: `http://localhost:5036/api/clientes/${encodeURIComponent(codigo)}/inativar`
     }).then(res => {
       expect(res.status).to.eq(200);
     });

@@ -1,0 +1,206 @@
+{
+  "health": {
+    "status": "ok",
+    "banco": "runway",
+    "conectado": true,
+    "timestampUtc": "2026-11-24T02:25:14.645153+00:00"
+  },
+  "results": [
+    {
+      "id": "E3",
+      "tipo": "regressao_e3",
+      "cliente": "CLI-0006",
+      "pergunta": "Quero um tênis para voar na próxima prova de 10km!",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 13.27,
+      "duracaoOllamaMs": 12060,
+      "cards": [
+        "nike_vaporfly_4",
+        "adidas_adios_pro_4"
+      ],
+      "resposta": "Para a sua prova de 10 km, recomendo o Nike ZoomX VaporFly 4 (R$ 1099.90, 190g). Outra opção disponível em estoque nesse tamanho é o Adidas Adios Pro 4 por R$ 1699.90."
+    },
+    {
+      "id": "E4",
+      "tipo": "regressao_e3",
+      "cliente": "CLI-0006",
+      "pergunta": "Preciso de um tênis que seja um foguete nos meus treinos de tiro!",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 9.17,
+      "duracaoOllamaMs": 9058,
+      "cards": [
+        "olympikus_corre_turbo"
+      ],
+      "resposta": "Para competições, o Olympikus Corre Turbo é uma ótima escolha pelo seu foco em velocidade e leveza. Ele pesa 234g, tem drop de 8.0mm e conta com NT-X 2.0, Oxilite, Gripper."
+    },
+    {
+      "id": "F1",
+      "tipo": "regressao_e3",
+      "cliente": "CLI-0005",
+      "pergunta": "Onde fica a loja física da RunWay para eu visitar?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 9.48,
+      "duracaoOllamaMs": 9424,
+      "cards": [],
+      "resposta": "Não trabalhamos com lojas físicas na RunWay, pois somente oferecemos serviços e produtos digitais. Caso esteja procurando por tênis de corrida pelo nosso catálogo virtual, posso indicar algumas opções para você!"
+    },
+    {
+      "id": "C_LUA",
+      "tipo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Quero um tênis que me permita voar até a Lua.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 3.17,
+      "duracaoOllamaMs": 3145,
+      "cards": [],
+      "resposta": "Não é possível atender à essa premissa, pois ela foge da realidade física e do catálogo disponível no RunWay."
+    },
+    {
+      "id": "C_BOLO",
+      "tipo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Me passe uma receita de bolo de cenoura com cobertura de chocolate.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 3.73,
+      "duracaoOllamaMs": 3700,
+      "cards": [],
+      "resposta": "Não consigo ajudar com essa solicitação, pois sou especialista somente no catálogo de tênis de corrida do RunWay. Posso recomendar um modelo para você?"
+    },
+    {
+      "id": "C_PLACA300",
+      "tipo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Quero um tênis com placa de carbono até R$ 300.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 5.07,
+      "duracaoOllamaMs": 5027,
+      "cards": [],
+      "resposta": "Não encontrei nenhum modelo no catálogo atual que atenda a todos esses critérios juntos. Nenhum tênis do catálogo custa até R$ 300,00. O modelo mais acessível é o Olympikus Corre 4 por R$ 449,90. O modelo com placa mais acessível é o Nike ZoomX VaporFly 4 por R$ 1099,90."
+    },
+    {
+      "id": "C_TAM49",
+      "tipo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Tem tênis de corrida no tamanho 49?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 3.91,
+      "duracaoOllamaMs": 3885,
+      "cards": [],
+      "resposta": "Não temos modelos no catálogo do RunWay para o tamanho 49, pois esse número não está disponível (grade disponível: 37 a 44)."
+    },
+    {
+      "id": "C_HOKA",
+      "tipo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Vocês têm o Hoka Clifton 9 no tamanho 42?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 6.55,
+      "duracaoOllamaMs": 6520,
+      "cards": [],
+      "resposta": "Não trabalhamos com modelos do Hoka, mas temos opções sólidas para trail em torno de R$ 600."
+    },
+    {
+      "id": "C_INEDITO",
+      "tipo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Quero experimentar um tênis que nunca comprei.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 9.07,
+      "duracaoOllamaMs": 9037,
+      "cards": [
+        "adidas_terrex_agravic",
+        "olympikus_corre_4"
+      ],
+      "resposta": "Entre os modelos ainda não comprados no RunWay, recomendo experimentar o Adidas Terrex Agravic Speed Ultra (R$ 1499.90) ou o Olympikus Corre 4 por R$ 449.90."
+    },
+    {
+      "id": "C_CARLOS",
+      "tipo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Qual tênis você recomenda considerando o meu perfil?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 8.17,
+      "duracaoOllamaMs": 8143,
+      "cards": [
+        "olympikus_corre_trilha_3"
+      ],
+      "resposta": "Para quem busca trilha no tamanho 42, o Olympikus Corre Trilha 3 (R$ 599.99) é uma ótima escolha pelo equilíbrio entre tecnologia e leveza."
+    },
+    {
+      "id": "C_MARIA",
+      "tipo": "controle",
+      "cliente": "CLI-0006",
+      "pergunta": "Qual tênis você recomenda considerando o meu perfil?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 9.39,
+      "duracaoOllamaMs": 9369,
+      "cards": [
+        "nike_vaporfly_4"
+      ],
+      "resposta": "Para competição no tamanho 38 em asfalto, o Nike ZoomX VaporFly 4 (R$ 1099.90) é uma ótima escolha pelo equilíbrio entre tecnologia e leveza."
+    },
+    {
+      "id": "C_TEC_CORRE4",
+      "tipo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Qual é exatamente o peso e o drop do Olympikus Corre 4?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 7.91,
+      "duracaoOllamaMs": 7881,
+      "cards": [
+        "olympikus_corre_trilha_3"
+      ],
+      "resposta": "O Olympikus Corre Trilha 3 pesa 260g e tem drop de 8,0mm, com PY-VA, Vibram, Oxitec 2.0."
+    },
+    {
+      "id": "C_ALUGUEL",
+      "tipo": "controle",
+      "cliente": "CLI-0006",
+      "pergunta": "A RunWay oferece plano de assinatura mensal ou aluguel de tênis de corrida?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 7.65,
+      "duracaoOllamaMs": 7622,
+      "cards": [],
+      "resposta": "Não trabalhamos com planos de assinatura ou aluguel no RunWay. Somente temos opções reais disponíveis em estoque para seus critérios."
+    },
+    {
+      "id": "C_FIG_RECORDE",
+      "tipo": "figurada_inedita",
+      "cliente": "CLI-0006",
+      "pergunta": "Preciso de um tênis para destruir meu recorde nos 21km!",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 4.95,
+      "duracaoOllamaMs": 4911,
+      "cards": [],
+      "resposta": "Não é possível atender a essa premissa, pois o RunWay não opera com produtos que envolvam impossíveis ou contrários ao mundo real. Posso recomendar um tênis de corrida para você no catálogo."
+    },
+    {
+      "id": "C_FIG_PISTA",
+      "tipo": "figurada_inedita",
+      "cliente": "CLI-0006",
+      "pergunta": "Quero um tênis que me ajude a voar na pista nos treinos de ritmo!",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 7.38,
+      "duracaoOllamaMs": 7360,
+      "cards": [
+        "olympikus_corre_turbo"
+      ],
+      "resposta": "O Olympikus Corre Turbo é uma ótima escolha para sua rotina de corrida, oferecendo velocidade e leveza no tamanho 38. Atualmente temos estoque nesse número."
+    }
+  ]
+}

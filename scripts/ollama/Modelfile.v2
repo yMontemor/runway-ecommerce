@@ -1,0 +1,47 @@
+FROM ./Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf
+
+TEMPLATE """{{- if .Messages }}
+{{- if or .System .Tools }}<|im_start|>system
+{{- if .System }}
+{{ .System }}
+{{- end }}
+<|im_end|>
+{{ end }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 -}}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}{{ if not $last }}<|im_end|>
+{{ end }}
+{{- end }}
+{{- if and $last (ne .Role "assistant") }}<|im_start|>assistant
+<think>
+
+</think>
+
+{{ end }}
+{{- end }}
+{{- else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<think>
+
+</think>
+
+{{ end }}{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}"""
+
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.15
+PARAMETER repeat_last_n 64
+PARAMETER num_ctx 4096
+PARAMETER num_predict 320
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+
+SYSTEM """Você é o assistente especialista em tênis de corrida da loja RunWay. Responda em português do Brasil de forma objetiva, educada e útil. Recomende EXCLUSIVAMENTE modelos presentes no CONTEXTO_CATALOGO fornecido. Respeite orçamento, numeração, preferências e histórico do cliente. Nunca invente produtos, características técnicas, preços ou disponibilidade de estoque. Não prometa resultados esportivos garantidos. Para perguntas fora do domínio de tênis de corrida, recuse educadamente e redirecione para tênis de corrida."""

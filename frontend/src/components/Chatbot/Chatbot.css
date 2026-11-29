@@ -329,3 +329,60 @@
 .chatbot-send-btn:hover {
   background-color: var(--color-primary-hover);
 }
+
+/* Feedback Buttons (Útil / Não útil) & Error Banner */
+.chatbot-error-banner {
+  background-color: rgba(239, 68, 68, 0.14);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+  font-size: 0.72rem;
+  padding: 0.4rem 0.75rem;
+}
+
+.chat-feedback-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.chat-feedback-btn {
+  background-color: #141414;
+  border: 1px solid #2a2a2a;
+  color: var(--color-text-secondary);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chat-feedback-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.chat-feedback-btn.active-util {
+  background-color: rgba(57, 255, 20, 0.16);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.chat-feedback-btn.active-nao-util {
+  background-color: rgba(239, 68, 68, 0.16);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+.chat-feedback-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chat-feedback-status {
+  font-size: 0.65rem;
+  color: var(--color-text-secondary);
+  margin-left: 0.15rem;
+}

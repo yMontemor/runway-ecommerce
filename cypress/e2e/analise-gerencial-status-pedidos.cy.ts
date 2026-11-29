@@ -16,7 +16,7 @@
  */
 
 describe('Cartão 08 — Cenários Funcionais 5 e 6 (Status ENTREGUE e Atualização Reativa)', () => {
-  const backendBaseUrl = 'http://localhost:5035';
+  const backendBaseUrl = 'http://localhost:5036';
 
   before(() => {
     // 1. Confirmar que a conexão do ambiente está estritamente vinculada a runway_test

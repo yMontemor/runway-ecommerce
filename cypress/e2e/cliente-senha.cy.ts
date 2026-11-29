@@ -92,7 +92,7 @@ describe('Suíte E2E: Alteração de Senha de Cliente — RunWay (RF0028 / RNF00
 
     return cy.request({
       method: 'POST',
-      url: 'http://localhost:5035/api/clientes',
+      url: 'http://localhost:5036/api/clientes',
       body: {
         nome,
         email,
@@ -154,7 +154,7 @@ describe('Suíte E2E: Alteração de Senha de Cliente — RunWay (RF0028 / RNF00
   function consultarClientePorCodigoApi(codigo: string): Cypress.Chainable<any> {
     return cy.request({
       method: 'GET',
-      url: `http://localhost:5035/api/clientes?codigo=${encodeURIComponent(codigo)}`
+      url: `http://localhost:5036/api/clientes?codigo=${encodeURIComponent(codigo)}`
     }).then(res => {
       expect(res.status).to.eq(200);
       const lista = res.body as any[];

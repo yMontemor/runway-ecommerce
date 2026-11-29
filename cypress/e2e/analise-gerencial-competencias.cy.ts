@@ -22,7 +22,7 @@ describe('Auditoria ACH-01 e ACH-02 — Competências Parciais, Mês Único e Po
 
     // 2. Confirmar que a API ASP.NET Core está consumindo o banco runway_test
     cy.request({
-      url: 'http://localhost:5035/api/pedidos/PED-ANL-0001',
+      url: 'http://localhost:5036/api/pedidos/PED-ANL-0001',
       failOnStatusCode: false
     }).then((res) => {
       expect(res.status, 'API deve responder 200 para pedido da massa de análise').to.eq(200);

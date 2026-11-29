@@ -1,0 +1,56 @@
+{
+  "versao": "v2.1",
+  "gerado_em_utc": "2026-11-24T00:46:40.132Z",
+  "total_exemplos": 314,
+  "train_total": 212,
+  "val_total": 61,
+  "test_total": 41,
+  "vazamento_entre_conjuntos": 0,
+  "feedbacks_humanos_incorporados": 3,
+  "por_intencao_train": {
+    "TENIS_CORRIDA": 180,
+    "FORA_DOMINIO": 20,
+    "PREMISSA_IMPOSSIVEL": 12
+  },
+  "por_intencao_val": {
+    "TENIS_CORRIDA": 54,
+    "FORA_DOMINIO": 4,
+    "PREMISSA_IMPOSSIVEL": 3
+  },
+  "por_intencao_test": {
+    "TENIS_CORRIDA": 34,
+    "FORA_DOMINIO": 4,
+    "PREMISSA_IMPOSSIVEL": 3
+  },
+  "por_origem_train": {
+    "feedback_humano_positivo_revisado": 2,
+    "feedback_humano_negativo_corrigido": 1,
+    "massa_academica_analise": 3,
+    "venda_interface_teste_manual": 10,
+    "venda_simulada_demonstracao": 12,
+    "sintetico_catalogo_v1_revisado": 37,
+    "sintetico_catalogo_v2": 98,
+    "sintetico_linguagem_figurada_v2": 2,
+    "sintetico_multiturno_v2": 4,
+    "sintetico_restricao_v2": 7,
+    "sintetico_ambiguo_v2": 4,
+    "sintetico_fora_dominio_v2": 20,
+    "sintetico_impossivel_v2": 12
+  },
+  "por_origem_val": {
+    "sintetico_catalogo_v2": 50,
+    "sintetico_multiturno_v2": 1,
+    "sintetico_restricao_v2": 2,
+    "sintetico_ambiguo_v2": 1,
+    "sintetico_fora_dominio_v2": 4,
+    "sintetico_impossivel_v2": 3
+  },
+  "por_origem_test": {
+    "sintetico_catalogo_v2": 29,
+    "sintetico_linguagem_figurada_v2": 1,
+    "sintetico_multiturno_v2": 1,
+    "sintetico_restricao_v2": 2,
+    "sintetico_ambiguo_v2": 1,
+    "teste_inedito_v2": 7
+  }
+}

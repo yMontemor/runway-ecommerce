@@ -34,7 +34,7 @@ async function withSafeTestDb<T>(fn: (client: Client) => Promise<T>): Promise<T>
 
 export default defineConfig({
   e2e: {
-    baseUrl: 'http://localhost:5173',
+    baseUrl: process.env.CYPRESS_BASE_URL || 'http://localhost:5174',
     supportFile: 'cypress/support/e2e.ts',
     specPattern: 'cypress/e2e/**/*.cy.ts',
     viewportWidth: 1280,
@@ -42,6 +42,7 @@ export default defineConfig({
     video: false,
     screenshotOnRunFailure: false,
     env: {
+      API_URL: process.env.CYPRESS_API_URL || 'http://localhost:5036',
       RUNWAY_ADMIN_KEY: process.env.RUNWAY_ADMIN_KEY || process.env.CYPRESS_RUNWAY_ADMIN_KEY || ''
     },
     setupNodeEvents(on, config) {

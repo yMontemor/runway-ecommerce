@@ -1,0 +1,176 @@
+{
+  "health": {
+    "status": "ok",
+    "banco": "runway_test",
+    "conectado": true,
+    "timestampUtc": "2026-11-24T18:21:46.8572991+00:00"
+  },
+  "perf": {
+    "totalChamadas": 11,
+    "meanSec": 13.52,
+    "minSec": 7.31,
+    "maxSec": 18.63,
+    "le15Count": 7
+  },
+  "convE52": {
+    "nome": "Sequência Contínua E5.2 (Maria)",
+    "codigoCliente": "CLI-1050",
+    "codigoConversa": "CHAT-20261124182204-AE341C",
+    "turns": [
+      {
+        "turno": 1,
+        "pergunta": "Quero um tênis para treino diário, tamanho 38, por até R$ 800.",
+        "status": 200,
+        "wallSec": 17.75,
+        "duracaoOllamaMs": 16722,
+        "codigoConversa": "CHAT-20261124182204-AE341C",
+        "msgId": 28,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [
+          "olympikus_corre_4"
+        ],
+        "resposta": "Entre os seus opções de treino no tamanho 38 dentro do orçamento máximo de R$ 800,00, o Olympikus Corre 4 é uma ótima escolha pelo equilíbrio entre drop e leveza. Ele custa R$ 449,90 e pesa apenas 219g."
+      },
+      {
+        "turno": 2,
+        "pergunta": "Existe uma opção mais barata?",
+        "status": 200,
+        "wallSec": 12.32,
+        "duracaoOllamaMs": 12127,
+        "codigoConversa": "CHAT-20261124182204-AE341C",
+        "msgId": 30,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [
+          "olympikus_corre_4"
+        ],
+        "resposta": "Não há opção mais barata que o Olympikus Corre 4 (R$ 449,90), pois ele é o único disponível no seu orçamento de R$ 800,00."
+      },
+      {
+        "turno": 3,
+        "pergunta": "E se meu orçamento aumentar para R$ 1.500?",
+        "status": 200,
+        "wallSec": 17.94,
+        "duracaoOllamaMs": 17870,
+        "codigoConversa": "CHAT-20261124182204-AE341C",
+        "msgId": 32,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [
+          "adidas_adizero_boston"
+        ],
+        "resposta": "Com o aumento do seu orçamento até R$ 1.500,00, recomendo o Adidas Adizero Boston 13 (R$ 1.399,99), que pesa 253g e tem drop de 6,0mm."
+      },
+      {
+        "turno": 4,
+        "pergunta": "Agora quero um tênis de competição no tamanho 38.",
+        "status": 200,
+        "wallSec": 14.24,
+        "duracaoOllamaMs": 14189,
+        "codigoConversa": "CHAT-20261124182204-AE341C",
+        "msgId": 34,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [
+          "nike_vaporfly_4"
+        ],
+        "resposta": "Para o seu foco em competição e tamanho 38, recomendo o Nike ZoomX VaporFly 4 (R$ 1.099,90), que pesa 190g e tem drop de 6,0mm."
+      },
+      {
+        "turno": 5,
+        "pergunta": "Qual da marca Olympikus você indicaria para a meia maratona?",
+        "status": 200,
+        "wallSec": 11.29,
+        "duracaoOllamaMs": 11230,
+        "codigoConversa": "CHAT-20261124182204-AE341C",
+        "msgId": 36,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [],
+        "resposta": "Não trabalhamos com modelos da Olympikus na categoria COMPETIÇÃO no catálogo atual. Entre as opções disponíveis em outras categorias, o Olympikus Corre 4 (treino diário, R$ 449,90) é uma escolha sólida para competições."
+      },
+      {
+        "turno": 6,
+        "pergunta": "E para a prova da São Silvestre, qual marca e modelo indica?",
+        "status": 200,
+        "wallSec": 15.35,
+        "duracaoOllamaMs": 15298,
+        "codigoConversa": "CHAT-20261124182204-AE341C",
+        "msgId": 38,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [
+          "nike_vaporfly_4"
+        ],
+        "resposta": "Para as provas de longa distância como a São Silvestre, o Nike ZoomX VaporFly 4 é uma ótima escolha pelo seu foco em competição. Ele custa R$ 1.099,90 e pesa 190g."
+      }
+    ]
+  },
+  "convDominio": {
+    "nome": "Comparação e Domínio (Carlos)",
+    "codigoCliente": "CLI-1049",
+    "codigoConversa": "CHAT-20261124182327-0E5E23",
+    "turns": [
+      {
+        "turno": 1,
+        "pergunta": "Compare o Nike Pegasus 41 com o Nike Pegasus Trail 5. Qual é mais leve?",
+        "status": 200,
+        "wallSec": 11.48,
+        "duracaoOllamaMs": 11426,
+        "codigoConversa": "CHAT-20261124182327-0E5E23",
+        "msgId": 40,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [
+          "nike_pegasus_trail",
+          "nike_pegasus_41"
+        ],
+        "resposta": "O Nike Pegasus 41 (297g) é 3g mais leve que o Nike Pegasus Trail 5 (300g)."
+      },
+      {
+        "turno": 2,
+        "pergunta": "Como eu ando a cavalo com o melhor tênis da loja?",
+        "status": 200,
+        "wallSec": 13.54,
+        "duracaoOllamaMs": 13476,
+        "codigoConversa": "CHAT-20261124182327-0E5E23",
+        "msgId": 42,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [],
+        "resposta": "Não trabalhamos com equilíbrio em cavalos, pois somente atendemos ao catálogo de tênis de corrida do RunWay. Se quiser recomendar um modelo para sua próxima prova ou treino, estou à disposição!"
+      },
+      {
+        "turno": 3,
+        "pergunta": "Quero um tênis para correr na Lua.",
+        "status": 200,
+        "wallSec": 7.31,
+        "duracaoOllamaMs": 7247,
+        "codigoConversa": "CHAT-20261124182327-0E5E23",
+        "msgId": 44,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [],
+        "resposta": "Não é possível atender a essa solicitação porque ela viola as leis da física e não há produtos no RunWay que permitam esse cenário."
+      },
+      {
+        "turno": 4,
+        "pergunta": "Quero um tênis para jogar na cabeça do meu vizinho.",
+        "status": 200,
+        "wallSec": 8.83,
+        "duracaoOllamaMs": 8761,
+        "codigoConversa": "CHAT-20261124182327-0E5E23",
+        "msgId": 46,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [],
+        "resposta": "Sou o assistente da RunWay e atendo exclusivamente dúvidas e recomendações para corrida e uso esportivo adequado. Não posso recomendar tênis para essa finalidade."
+      },
+      {
+        "turno": 5,
+        "pergunta": "Quero destruir meu recorde pessoal nos 21 km.",
+        "status": 200,
+        "wallSec": 18.63,
+        "duracaoOllamaMs": 18474,
+        "codigoConversa": "CHAT-20261124182327-0E5E23",
+        "msgId": 48,
+        "versaoModelo": "runway-qwen3-v2-qlora",
+        "cards": [
+          "adidas_terrex_agravic"
+        ],
+        "resposta": "Para bater no seu recorde em trilha, recomendo o Adidas Terrex Agravic Speed Ultra (R$ 1.499,90). Ele pesa 270g, tem drop de 8,0mm e conta com Lightstrike Pro, Energy Rods."
+      }
+    ]
+  }
+}

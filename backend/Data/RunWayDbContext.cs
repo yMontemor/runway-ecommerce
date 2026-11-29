@@ -27,6 +27,10 @@ public class RunWayDbContext : DbContext
     public DbSet<ItemCarrinho> ItensCarrinho => Set<ItemCarrinho>();
     public DbSet<Troca> Trocas => Set<Troca>();
     public DbSet<ItemTroca> ItensTroca => Set<ItemTroca>();
+    public DbSet<PreferenciaCliente> PreferenciasClientes => Set<PreferenciaCliente>();
+    public DbSet<ConversaChatbot> ConversasChatbot => Set<ConversaChatbot>();
+    public DbSet<MensagemChatbot> MensagensChatbot => Set<MensagemChatbot>();
+    public DbSet<AvaliacaoChatbot> AvaliacoesChatbot => Set<AvaliacaoChatbot>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -453,6 +457,32 @@ public class RunWayDbContext : DbContext
             entity.Property(p => p.Ativo)
                 .HasColumnName("ativo")
                 .HasDefaultValue(true)
+                .IsRequired();
+
+            entity.Property(p => p.PesoGramas)
+                .HasColumnName("peso_gramas")
+                .IsRequired(false);
+
+            entity.Property(p => p.DropMm)
+                .HasColumnName("drop_mm")
+                .HasColumnType("numeric(4,1)")
+                .IsRequired(false);
+
+            entity.Property(p => p.Cor)
+                .HasColumnName("cor")
+                .HasMaxLength(80)
+                .IsRequired(false);
+
+            entity.Property(p => p.TecnologiasJson)
+                .HasColumnName("tecnologias")
+                .HasColumnType("jsonb")
+                .HasDefaultValueSql("'[]'::jsonb")
+                .IsRequired();
+
+            entity.Property(p => p.CategoriasSecundariasJson)
+                .HasColumnName("categorias_secundarias")
+                .HasColumnType("jsonb")
+                .HasDefaultValueSql("'[]'::jsonb")
                 .IsRequired();
 
             entity.HasMany(p => p.Variacoes)
@@ -1091,6 +1121,218 @@ public class RunWayDbContext : DbContext
                 .WithMany()
                 .HasForeignKey(i => i.ProdutoVariacaoId)
                 .HasConstraintName("fk_item_troca_produto_variacao")
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // ==========================================
+        // PREFERENCIA_CLIENTE
+        // ==========================================
+        modelBuilder.Entity<PreferenciaCliente>(entity =>
+        {
+            entity.ToTable("PREFERENCIA_CLIENTE");
+
+            entity.HasKey(p => p.Id).HasName("pk_preferencia_cliente");
+            entity.Property(p => p.Id)
+                .HasColumnName("id")
+                .UseIdentityAlwaysColumn();
+
+            entity.Property(p => p.ClienteId)
+                .HasColumnName("cliente_id")
+                .IsRequired();
+            entity.HasIndex(p => p.ClienteId)
+                .IsUnique()
+                .HasDatabaseName("uq_preferencia_cliente_cliente");
+
+            entity.Property(p => p.NumeracaoHabitual)
+                .HasColumnName("numeracao_habitual")
+                .IsRequired(false);
+
+            entity.Property(p => p.ObjetivoPrincipal)
+                .HasColumnName("objetivo_principal")
+                .HasMaxLength(40)
+                .IsRequired(false);
+
+            entity.Property(p => p.TerrenoPreferido)
+                .HasColumnName("terreno_preferido")
+                .HasMaxLength(30)
+                .IsRequired(false);
+
+            entity.Property(p => p.MarcasPreferidasJson)
+                .HasColumnName("marcas_preferidas")
+                .HasColumnType("jsonb")
+                .HasDefaultValueSql("'[]'::jsonb")
+                .IsRequired();
+
+            entity.Property(p => p.OrcamentoMaximo)
+                .HasColumnName("orcamento_maximo")
+                .HasColumnType("numeric(10,2)")
+                .IsRequired(false);
+
+            entity.Property(p => p.DataAtualizacao)
+                .HasColumnName("dt_atualizacao")
+                .HasColumnType("timestamp with time zone")
+                .HasDefaultValueSql("NOW()")
+                .IsRequired();
+
+            entity.HasOne(p => p.Cliente)
+                .WithOne(c => c.Preferencia)
+                .HasForeignKey<PreferenciaCliente>(p => p.ClienteId)
+                .HasConstraintName("fk_preferencia_cliente_cliente")
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // ==========================================
+        // CONVERSA_CHATBOT
+        // ==========================================
+        modelBuilder.Entity<ConversaChatbot>(entity =>
+        {
+            entity.ToTable("CONVERSA_CHATBOT");
+
+            entity.HasKey(c => c.Id).HasName("pk_conversa_chatbot");
+            entity.Property(c => c.Id)
+                .HasColumnName("id")
+                .UseIdentityAlwaysColumn();
+
+            entity.Property(c => c.Codigo)
+                .HasColumnName("codigo")
+                .HasMaxLength(40)
+                .IsRequired();
+            entity.HasIndex(c => c.Codigo)
+                .IsUnique()
+                .HasDatabaseName("uq_conversa_chatbot_codigo");
+
+            entity.Property(c => c.ClienteId)
+                .HasColumnName("cliente_id")
+                .IsRequired();
+
+            entity.Property(c => c.DataInicio)
+                .HasColumnName("dt_inicio")
+                .HasColumnType("timestamp with time zone")
+                .HasDefaultValueSql("NOW()")
+                .IsRequired();
+
+            entity.Property(c => c.DataUltimaInteracao)
+                .HasColumnName("dt_ultima_interacao")
+                .HasColumnType("timestamp with time zone")
+                .HasDefaultValueSql("NOW()")
+                .IsRequired();
+
+            entity.HasIndex(c => new { c.ClienteId, c.DataUltimaInteracao })
+                .HasDatabaseName("ix_conversa_chatbot_cliente_dt");
+
+            entity.HasOne(c => c.Cliente)
+                .WithMany(cl => cl.ConversasChatbot)
+                .HasForeignKey(c => c.ClienteId)
+                .HasConstraintName("fk_conversa_chatbot_cliente")
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // ==========================================
+        // MENSAGEM_CHATBOT
+        // ==========================================
+        modelBuilder.Entity<MensagemChatbot>(entity =>
+        {
+            entity.ToTable("MENSAGEM_CHATBOT", t =>
+            {
+                t.HasCheckConstraint(
+                    "chk_mensagem_chatbot_remetente",
+                    "\"remetente\" IN ('USER', 'ASSISTANT')");
+            });
+
+            entity.HasKey(m => m.Id).HasName("pk_mensagem_chatbot");
+            entity.Property(m => m.Id)
+                .HasColumnName("id")
+                .UseIdentityAlwaysColumn();
+
+            entity.Property(m => m.ConversaId)
+                .HasColumnName("conversa_id")
+                .IsRequired();
+
+            entity.Property(m => m.Remetente)
+                .HasColumnName("remetente")
+                .HasMaxLength(15)
+                .IsRequired();
+
+            entity.Property(m => m.Conteudo)
+                .HasColumnName("conteudo")
+                .HasColumnType("text")
+                .IsRequired();
+
+            entity.Property(m => m.VersaoModelo)
+                .HasColumnName("versao_modelo")
+                .HasMaxLength(60)
+                .IsRequired(false);
+
+            entity.Property(m => m.ProdutosRecomendadosJson)
+                .HasColumnName("produtos_recomendados")
+                .HasColumnType("jsonb")
+                .HasDefaultValueSql("'[]'::jsonb")
+                .IsRequired();
+
+            entity.Property(m => m.DataEnvio)
+                .HasColumnName("dt_envio")
+                .HasColumnType("timestamp with time zone")
+                .HasDefaultValueSql("NOW()")
+                .IsRequired();
+
+            entity.HasIndex(m => new { m.ConversaId, m.DataEnvio })
+                .HasDatabaseName("ix_mensagem_chatbot_conversa_dt");
+
+            entity.HasOne(m => m.Conversa)
+                .WithMany(c => c.Mensagens)
+                .HasForeignKey(m => m.ConversaId)
+                .HasConstraintName("fk_mensagem_chatbot_conversa")
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // ==========================================
+        // AVALIACAO_CHATBOT
+        // ==========================================
+        modelBuilder.Entity<AvaliacaoChatbot>(entity =>
+        {
+            entity.ToTable("AVALIACAO_CHATBOT");
+
+            entity.HasKey(a => a.Id).HasName("pk_avaliacao_chatbot");
+            entity.Property(a => a.Id)
+                .HasColumnName("id")
+                .UseIdentityAlwaysColumn();
+
+            entity.Property(a => a.MensagemId)
+                .HasColumnName("mensagem_id")
+                .IsRequired();
+            entity.HasIndex(a => a.MensagemId)
+                .IsUnique()
+                .HasDatabaseName("uq_avaliacao_chatbot_mensagem");
+
+            entity.Property(a => a.ClienteId)
+                .HasColumnName("cliente_id")
+                .IsRequired();
+
+            entity.Property(a => a.Util)
+                .HasColumnName("util")
+                .IsRequired();
+
+            entity.Property(a => a.Comentario)
+                .HasColumnName("comentario")
+                .HasMaxLength(500)
+                .IsRequired(false);
+
+            entity.Property(a => a.DataAvaliacao)
+                .HasColumnName("dt_avaliacao")
+                .HasColumnType("timestamp with time zone")
+                .HasDefaultValueSql("NOW()")
+                .IsRequired();
+
+            entity.HasOne(a => a.Mensagem)
+                .WithOne(m => m.Avaliacao)
+                .HasForeignKey<AvaliacaoChatbot>(a => a.MensagemId)
+                .HasConstraintName("fk_avaliacao_chatbot_mensagem")
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(a => a.Cliente)
+                .WithMany()
+                .HasForeignKey(a => a.ClienteId)
+                .HasConstraintName("fk_avaliacao_chatbot_cliente")
                 .OnDelete(DeleteBehavior.Restrict);
         });
     }

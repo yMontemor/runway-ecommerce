@@ -145,3 +145,6 @@ vite.config.ts.timestamp-*
 # .NET build artifacts
 **/bin/
 **/obj/
+
+# Modelos locais grandes (GGUF)
+*.gguf

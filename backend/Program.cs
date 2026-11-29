@@ -41,12 +41,26 @@ builder.Services.AddScoped<RunWay.Api.Services.IPagamentoService, RunWay.Api.Ser
 builder.Services.AddScoped<RunWay.Api.Services.IPedidoService, RunWay.Api.Services.PedidoService>();
 builder.Services.AddScoped<RunWay.Api.Services.ITrocaService, RunWay.Api.Services.TrocaService>();
 builder.Services.AddScoped<RunWay.Api.Services.IAnaliseService, RunWay.Api.Services.AnaliseService>();
+builder.Services.AddScoped<RunWay.Api.Services.IChatbotService, RunWay.Api.Services.ChatbotService>();
+
+builder.Services.Configure<RunWay.Api.Integrations.OllamaOptions>(
+    builder.Configuration.GetSection(RunWay.Api.Integrations.OllamaOptions.SectionName));
+builder.Services.AddHttpClient<RunWay.Api.Integrations.IOllamaClient, RunWay.Api.Integrations.OllamaClient>((sp, client) =>
+{
+    var opts = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<RunWay.Api.Integrations.OllamaOptions>>().Value;
+    client.BaseAddress = new Uri(opts.BaseUrl);
+    client.Timeout = TimeSpan.FromSeconds(opts.TimeoutSeconds);
+});
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("RunWayFrontendPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+        policy.WithOrigins(
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+                "http://localhost:5174",
+                "http://127.0.0.1:5174")
               .AllowAnyHeader()
               .AllowAnyMethod();
     });

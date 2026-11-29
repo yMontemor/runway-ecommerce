@@ -1,0 +1,20 @@
+[
+  {
+    "avaliacao_id": 3,
+    "util": true,
+    "acao": "Incorporado no treino após revisão para usar perfil real",
+    "pergunta": "Qual tênis você recomenda considerando o meu perfil?"
+  },
+  {
+    "avaliacao_id": 4,
+    "util": false,
+    "acao": "Incorporado no treino com resposta corrigida (sem categorias inexistentes e respeitando R$ 300,00)",
+    "pergunta": "Quero um tênis com placa de carbono até R$ 300."
+  },
+  {
+    "avaliacao_id": 5,
+    "util": true,
+    "acao": "Incorporado no treino após remoção de exposição interna e tecnologia inventada",
+    "pergunta": "Considerando meu histórico de compras e minhas preferências, qual tênis você me recomenda e por quê?"
+  }
+]

@@ -11,5 +11,10 @@ public class ProdutoResponseDto
     public string Descricao { get; set; } = string.Empty;
     public string ImagemUrl { get; set; } = string.Empty;
     public bool Ativo { get; set; }
+    public int? PesoGramas { get; set; }
+    public decimal? DropMm { get; set; }
+    public string? Cor { get; set; }
+    public List<string> Tecnologias { get; set; } = new();
+    public List<string> CategoriasSecundarias { get; set; } = new();
     public List<ProdutoVariacaoResponseDto> Variacoes { get; set; } = new();
 }

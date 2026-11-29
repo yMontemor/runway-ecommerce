@@ -28,16 +28,17 @@ declare global {
 
 Cypress.Commands.add('acessarPainelAdmin', () => {
   cy.visit('/admin');
+  cy.get('[data-cy="admin-layout"], [data-cy="btn-ativar-admin-explicitamente"]', { timeout: 15000 }).should('exist');
   cy.get('body').then(($body) => {
     if ($body.find('[data-cy="btn-ativar-admin-explicitamente"]').length > 0) {
       cy.get('[data-cy="btn-ativar-admin-explicitamente"]').click();
     }
   });
-  cy.get('[data-cy="admin-layout"]').should('be.visible');
+  cy.get('[data-cy="admin-layout"]', { timeout: 15000 }).should('be.visible');
 });
 
 Cypress.Commands.add('obterClientePrincipal', (email = 'ana.silva@email.com') => {
-  const apiUrl = 'http://localhost:5035';
+  const apiUrl = 'http://localhost:5036';
   
   return cy.request<any[]>('GET', `${apiUrl}/api/clientes`).then((response) => {
     expect(response.status).to.eq(200);

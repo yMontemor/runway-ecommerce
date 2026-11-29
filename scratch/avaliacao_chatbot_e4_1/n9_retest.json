@@ -1,0 +1,13 @@
+{
+  "sec": 13.79,
+  "codigoConversa": "CHAT-20261124023827-C1ACB3",
+  "mensagemUsuarioId": 239,
+  "mensagemAssistenteId": 240,
+  "resposta": "Não trabalhamos com o modelo Adidas Adios Pro 4 nesse tamanho (não temos estoque). Consulte os tamanhos disponíveis no catálogo atual.",
+  "versaoModelo": "runway-qwen3-v2-qlora",
+  "duracaoMs": 9028,
+  "produtosRecomendados": [
+    "adidas_adios_pro_4"
+  ],
+  "dataEnvio": "2026-11-24T02:38:27.3941739+00:00"
+}

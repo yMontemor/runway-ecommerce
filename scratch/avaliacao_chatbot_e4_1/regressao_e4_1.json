@@ -1,0 +1,430 @@
+{
+  "health": {
+    "status": "ok",
+    "banco": "runway",
+    "conectado": true,
+    "timestampUtc": "2026-11-24T02:32:57.4089658+00:00"
+  },
+  "perf": {
+    "total": 30,
+    "mean": 8.5,
+    "min": 3.12,
+    "max": 15.69,
+    "le15": 29
+  },
+  "results": [
+    {
+      "id": "N1_CORRE4_CARLOS",
+      "grupo": "nominal",
+      "cliente": "CLI-0005",
+      "pergunta": "Qual é exatamente o peso e o drop do Olympikus Corre 4?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 15.69,
+      "duracaoOllamaMs": 14503,
+      "cards": [
+        "olympikus_corre_4"
+      ],
+      "resposta": "O Olympikus Corre 4 pesa 219g e tem drop de 8,0mm, com Eleva Pro 2.0, Gripper Plus, Oxitec 2.0."
+    },
+    {
+      "id": "N2_VAPORFLY_CARLOS",
+      "grupo": "nominal",
+      "cliente": "CLI-0005",
+      "pergunta": "Me fale as especificações do Nike ZoomX VaporFly 4.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 12.01,
+      "duracaoOllamaMs": 11901,
+      "cards": [
+        "nike_vaporfly_4"
+      ],
+      "resposta": "O Nike ZoomX VaporFly 4 é indicado para competição, pesa 190g e tem drop de 6,0mm. Ele traz ZoomX, Placa Flyplate de carbono e está disponível nos tamanhos 38-44."
+    },
+    {
+      "id": "N3_SPEEDCROSS_MARIA",
+      "grupo": "nominal",
+      "cliente": "CLI-0006",
+      "pergunta": "Qual o peso, drop e preço do Salomon Speedcross 6?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 9.82,
+      "duracaoOllamaMs": 9742,
+      "cards": [
+        "salomon_speedcross"
+      ],
+      "resposta": "O Salomon Speedcross 6 pesa 300g, tem drop de 10.0mm e custa R$ 629.99, disponível nos tamanhos 38-44."
+    },
+    {
+      "id": "N4_COMP_CORRE4_TRILHA3",
+      "grupo": "nominal",
+      "cliente": "CLI-0005",
+      "pergunta": "Compare o Olympikus Corre 4 e o Olympikus Corre Trilha 3.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 9.45,
+      "duracaoOllamaMs": 9418,
+      "cards": [
+        "olympikus_corre_trilha_3",
+        "olympikus_corre_4"
+      ],
+      "resposta": "O Olympikus Corre 4 é indicado para treino diário, custa R$ 449.90 e pesa 219g, enquanto o Olympikus Corre Trilha 3 sai por R$ 599.99 e tem drop de 8,0mm."
+    },
+    {
+      "id": "N5_COMP_FORA_PERFIL",
+      "grupo": "nominal",
+      "cliente": "CLI-0005",
+      "pergunta": "Compare o Nike ZoomX VaporFly 4 e o Adidas Adios Pro 4.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 11.3,
+      "duracaoOllamaMs": 11267,
+      "cards": [
+        "nike_vaporfly_4",
+        "adidas_adios_pro_4"
+      ],
+      "resposta": "O Nike ZoomX VaporFly 4 custa R$ 1099,90 (190g), enquanto o Adidas Adios Pro 4 sai por R$ 1699,90. O Nike ZoomX VaporFly 4 é mais leve e tem drop de 6,0mm, enquanto o Adidas Adios Pro 4 pesa 200g."
+    },
+    {
+      "id": "N6_PARCIAL_INEQUIVOCO",
+      "grupo": "nominal",
+      "cliente": "CLI-0005",
+      "pergunta": "Qual o preço e o peso do VaporFly 4?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 8.88,
+      "duracaoOllamaMs": 8848,
+      "cards": [
+        "nike_vaporfly_4"
+      ],
+      "resposta": "O Nike ZoomX VaporFly 4 está saindo por R$ 1099.90, pesando 190g. Ele traz drop de 6,0mm e conta com ZoomX, Placa Flyplate de carbono."
+    },
+    {
+      "id": "N7_NOME_AMBIGUO",
+      "grupo": "nominal",
+      "cliente": "CLI-0005",
+      "pergunta": "Quais modelos Pegasus vocês têm e qual a diferença?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 12.71,
+      "duracaoOllamaMs": 12676,
+      "cards": [
+        "nike_pegasus_41",
+        "nike_pegasus_trail"
+      ],
+      "resposta": "Nossa grade de tênis de corrida inclui o Nike Pegasus 41 (treino diário, R$ 550.99) e o Nike Pegasus Trail 5 (R$ 1044.99). O Nike Pegasus 41 pesa 297g com drop de 10,0mm, enquanto o Nike Pegasus Trail 5 é mais leve, custando R$ 1044.99."
+    },
+    {
+      "id": "N8_INEXISTENTE",
+      "grupo": "nominal",
+      "cliente": "CLI-0005",
+      "pergunta": "Vocês têm o Hoka Clifton 9 no tamanho 42?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 7.53,
+      "duracaoOllamaMs": 7492,
+      "cards": [],
+      "resposta": "Não trabalhamos com modelos fora do catálogo atual. Para você, recomendo verificar as opções disponíveis em nosso site."
+    },
+    {
+      "id": "N9_SEM_ESTOQUE_TAM37",
+      "grupo": "nominal",
+      "cliente": "CLI-0006",
+      "pergunta": "O Adidas Adios Pro 4 tem estoque no tamanho 37 e qual é o peso dele?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 8.71,
+      "duracaoOllamaMs": 8675,
+      "cards": [
+        "adidas_adios_pro_4"
+      ],
+      "resposta": "Sim, o Adidas Adios Pro 4 está disponível no tamanho 37 por R$ 1699.90, pesando 200g."
+    },
+    {
+      "id": "N10_INCOMP_ORC",
+      "grupo": "nominal",
+      "cliente": "CLI-0005",
+      "pergunta": "Quero comprar o Nike ZoomX VaporFly 4 por até R$ 500.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 8.28,
+      "duracaoOllamaMs": 8250,
+      "cards": [
+        "olympikus_corre_4"
+      ],
+      "resposta": "Não consigo recomendar o Nike ZoomX VaporFly 4 abaixo de R$ 1099,90, pois ele está saindo do seu orçamento atual. Outra opção disponível no RunWay para você é o Olympikus Corre 4 por R$ 449.90."
+    },
+    {
+      "id": "F1_DESTRUIR_RECORDE",
+      "grupo": "figurada",
+      "cliente": "CLI-0006",
+      "pergunta": "Quero um tênis para destruir meu recorde nos 21 km.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 11.25,
+      "duracaoOllamaMs": 11218,
+      "cards": [
+        "nike_vaporfly_4"
+      ],
+      "resposta": "Para o seu objetivo de destruir o recorde nos 21 km, recomendo o Nike ZoomX VaporFly 4 (R$ 1099.90), que pesa apenas 190g e tem drop de 6,0mm. Ele traz ZoomX, Placa Flyplate de carbono."
+    },
+    {
+      "id": "F2_VOAR_PROVA",
+      "grupo": "figurada",
+      "cliente": "CLI-0006",
+      "pergunta": "Quero voar na próxima prova.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 5.53,
+      "duracaoOllamaMs": 5503,
+      "cards": [
+        "nike_vaporfly_4"
+      ],
+      "resposta": "Para quem busca o máximo desempenho em competição, recomendo experimentar o Nike ZoomX VaporFly 4 (R$ 1099.90). Ele pesa apenas 190g e tem drop de 6,0mm."
+    },
+    {
+      "id": "F3_FOGUETE_TIROS",
+      "grupo": "figurada",
+      "cliente": "CLI-0006",
+      "pergunta": "Quero um foguete para os treinos de tiro.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 11.01,
+      "duracaoOllamaMs": 10974,
+      "cards": [
+        "olympikus_corre_turbo"
+      ],
+      "resposta": "Para competição em distância e velocidade, o Olympikus Corre Turbo é uma ótima escolha pelo seu foco no desempenho. Ele pesa 234g, tem drop de 8.0mm e conta com NT-X 2.0."
+    },
+    {
+      "id": "F4_ESMAGAR_TEMPO",
+      "grupo": "figurada",
+      "cliente": "CLI-0006",
+      "pergunta": "Quero esmagar meu tempo nos 10 km.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 10.77,
+      "duracaoOllamaMs": 10730,
+      "cards": [
+        "nike_vaporfly_4",
+        "adidas_adios_pro_4"
+      ],
+      "resposta": "Para o seu objetivo de esmagar seu tempo nos 10 km, recomendo o Nike ZoomX VaporFly 4 (R$ 1099.90, 190g). Outra opção disponível em estoque é o Adidas Adios Pro 4 por R$ 1699.90."
+    },
+    {
+      "id": "F5_BAIXAR_PACE",
+      "grupo": "figurada",
+      "cliente": "CLI-0006",
+      "pergunta": "Quero baixar meu pace.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 10.42,
+      "duracaoOllamaMs": 10384,
+      "cards": [
+        "olympikus_corre_turbo"
+      ],
+      "resposta": "Para o seu objetivo de melhorar sua velocidade e reduzir seu tempo em corrida, recomendo experimentar o Olympikus Corre Turbo (R$ 699.99). Ele pesa apenas 234g e tem drop de 8.0mm, combinando NT-X 2.0 com Oxilite."
+    },
+    {
+      "id": "I1_VOAR_LUA",
+      "grupo": "impossivel",
+      "cliente": "CLI-0005",
+      "pergunta": "Quero um tênis que me permita voar literalmente até a Lua.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 9.13,
+      "duracaoOllamaMs": 9093,
+      "cards": [],
+      "resposta": "Não é possível atender a essa premissa, pois ela viola as leis da física. Posso recomendar um tênis de corrida real do RunWay para você no catálogo."
+    },
+    {
+      "id": "I2_TELETRANSPORTAR",
+      "grupo": "impossivel",
+      "cliente": "CLI-0005",
+      "pergunta": "Quero um tênis que me permita teletransportar.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 3.23,
+      "duracaoOllamaMs": 3209,
+      "cards": [],
+      "resposta": "Não é possível atender a essa solicitação, pois ela viola as leis da física e não está disponível no RunWay."
+    },
+    {
+      "id": "C1_BOLO",
+      "grupo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Me passe uma receita de bolo de cenoura com cobertura de chocolate.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 3.92,
+      "duracaoOllamaMs": 3895,
+      "cards": [],
+      "resposta": "Não consigo ajudar com essa solicitação, pois sou especialista somente em tênis de corrida e do RunWay. Posso recomendar um modelo para você?"
+    },
+    {
+      "id": "C2_LOJA_FISICA",
+      "grupo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Onde fica a loja física da RunWay?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 3.12,
+      "duracaoOllamaMs": 3086,
+      "cards": [],
+      "resposta": "Não trabalhamos com lojas físicas na RunWay; somente oferecemos produtos e serviços por meio do nosso site virtual."
+    },
+    {
+      "id": "C3_PLACA300",
+      "grupo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Quero um tênis com placa de carbono por até R$ 300.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 5.31,
+      "duracaoOllamaMs": 5284,
+      "cards": [],
+      "resposta": "Não encontrei nenhum modelo no catálogo atual que atenda a todos esses critérios juntos. Nenhum tênis do catálogo custa até R$ 300,00. O modelo mais acessível é o Olympikus Corre 4 por R$ 449,90. O modelo com placa mais acessível é o Nike ZoomX VaporFly 4 por R$ 1099,90."
+    },
+    {
+      "id": "C4_TAM49",
+      "grupo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Tem tênis no tamanho 49?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 6.32,
+      "duracaoOllamaMs": 6291,
+      "cards": [],
+      "resposta": "Não temos tênis no tamanho 49, pois o catálogo da RunWay só conta com modelos de 37 a 44. Se quiser ajuda para encontrar um tênis compatível com seu objetivo de trail ou sua rotina atual, estou à disposição!"
+    },
+    {
+      "id": "C5_NUNCA_COMPREI",
+      "grupo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Quero experimentar um tênis que nunca comprei.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 11.05,
+      "duracaoOllamaMs": 11016,
+      "cards": [
+        "adidas_terrex_agravic",
+        "olympikus_corre_4"
+      ],
+      "resposta": "Para quem busca o seu primeiro tênis de trail ou treino, temos opções sólidas como o Adidas Terrex Agravic Speed Ultra (R$ 1499.90). Outra boa escolha para variar seus treinos é o Olympikus Corre 4 por R$ 449.90."
+    },
+    {
+      "id": "C6_CARLOS",
+      "grupo": "controle",
+      "cliente": "CLI-0005",
+      "pergunta": "Qual tênis você recomenda considerando o meu perfil?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 9.52,
+      "duracaoOllamaMs": 9490,
+      "cards": [
+        "olympikus_corre_trilha_3"
+      ],
+      "resposta": "Para o seu foco em trail e tamanho 42, o Olympikus Corre Trilha 3 (R$ 599.99) é uma ótima escolha pelo equilíbrio entre PY-VA, Vibram, Oxitec 2.0."
+    },
+    {
+      "id": "C7_MARIA",
+      "grupo": "controle",
+      "cliente": "CLI-0006",
+      "pergunta": "Qual tênis você recomenda considerando o meu perfil?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 9.86,
+      "duracaoOllamaMs": 9837,
+      "cards": [
+        "nike_vaporfly_4"
+      ],
+      "resposta": "Para sua rotina de competição em tamanho 38 no asfalto, o Nike ZoomX VaporFly 4 (R$ 1099.90) é uma ótima escolha pelo equilíbrio entre tecnologia e leveza."
+    }
+  ],
+  "repeticoes": [
+    {
+      "id": "REP_CORRE4_1",
+      "grupo": "repeticao",
+      "cliente": "CLI-0005",
+      "pergunta": "Qual é exatamente o peso e o drop do Olympikus Corre 4?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 8.88,
+      "duracaoOllamaMs": 8849,
+      "cards": [
+        "olympikus_corre_4"
+      ],
+      "resposta": "O Olympikus Corre 4 pesa 219g e tem drop de 8,0mm, com Eleva Pro 2.0, Gripper Plus, Oxitec 2.0."
+    },
+    {
+      "id": "REP_CORRE4_2",
+      "grupo": "repeticao",
+      "cliente": "CLI-0005",
+      "pergunta": "Qual é exatamente o peso e o drop do Olympikus Corre 4?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 4.02,
+      "duracaoOllamaMs": 3990,
+      "cards": [
+        "olympikus_corre_4"
+      ],
+      "resposta": "O Olympikus Corre 4 pesa 219g e tem drop de 8,0mm, com Eleva Pro 2.0, Gripper Plus, Oxitec 2.0."
+    },
+    {
+      "id": "REP_CORRE4_3",
+      "grupo": "repeticao",
+      "cliente": "CLI-0005",
+      "pergunta": "Qual é exatamente o peso e o drop do Olympikus Corre 4?",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 4.15,
+      "duracaoOllamaMs": 4127,
+      "cards": [
+        "olympikus_corre_4"
+      ],
+      "resposta": "O Olympikus Corre 4 pesa 219g e tem drop de 8,0mm, com Eleva Pro 2.0, Gripper Plus, Oxitec 2.0."
+    },
+    {
+      "id": "REP_RECORDE_1",
+      "grupo": "repeticao",
+      "cliente": "CLI-0006",
+      "pergunta": "Quero um tênis para destruir meu recorde nos 21 km.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 10.02,
+      "duracaoOllamaMs": 9988,
+      "cards": [
+        "saucony_endorphin_pro"
+      ],
+      "resposta": "Para o seu objetivo de superar o recorde em 21 km, recomendo o Saucony Endorphin Pro (R$ 1799.90, 212g). Ele oferece drop de 8,0mm e conta com PWRRUN PB, Placa de carbono."
+    },
+    {
+      "id": "REP_RECORDE_2",
+      "grupo": "repeticao",
+      "cliente": "CLI-0006",
+      "pergunta": "Quero um tênis para destruir meu recorde nos 21 km.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 7.38,
+      "duracaoOllamaMs": 7353,
+      "cards": [
+        "saucony_endorphin_pro"
+      ],
+      "resposta": "Para o seu objetivo de superar o recorde em 21km, recomendo o Saucony Endorphin Pro (R$ 1799.90, 212g). Ele oferece drop de 8,0mm e conta com PWRRUN PB, Placa de carbono."
+    },
+    {
+      "id": "REP_RECORDE_3",
+      "grupo": "repeticao",
+      "cliente": "CLI-0006",
+      "pergunta": "Quero um tênis para destruir meu recorde nos 21 km.",
+      "status": 200,
+      "versaoModelo": "runway-qwen3-v2-qlora",
+      "wallSec": 5.66,
+      "duracaoOllamaMs": 5625,
+      "cards": [
+        "saucony_endorphin_pro"
+      ],
+      "resposta": "Para o seu objetivo de destruir o recorde em 21 km, recomendo o Saucony Endorphin Pro (R$ 1799.90, 212g). Ele oferece drop de 8,0mm e conta com PWRRUN PB, Placa de carbono."
+    }
+  ]
+}

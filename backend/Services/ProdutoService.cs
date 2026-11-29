@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using RunWay.Api.Data;
 using RunWay.Api.DTOs.Produtos;
@@ -194,6 +195,11 @@ public class ProdutoService : IProdutoService
             Descricao = p.Descricao,
             ImagemUrl = p.ImagemUrl,
             Ativo = p.Ativo,
+            PesoGramas = p.PesoGramas,
+            DropMm = p.DropMm,
+            Cor = p.Cor,
+            Tecnologias = DeserializeStringList(p.TecnologiasJson),
+            CategoriasSecundarias = DeserializeStringList(p.CategoriasSecundariasJson),
             Variacoes = p.Variacoes
                 .Where(v => v.Ativo)
                 .OrderBy(v => v.Tamanho)
@@ -209,5 +215,18 @@ public class ProdutoService : IProdutoService
                 })
                 .ToList()
         };
+    }
+
+    private static List<string> DeserializeStringList(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return new List<string>();
+        try
+        {
+            return JsonSerializer.Deserialize<List<string>>(json) ?? new List<string>();
+        }
+        catch (JsonException)
+        {
+            return new List<string>();
+        }
     }
 }

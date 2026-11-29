@@ -14,7 +14,7 @@
  */
 
 describe('Cenário 7: Navegação Administrativa Demonstrativa e Acesso à Análise (RF0055)', () => {
-  const backendBaseUrl = 'http://localhost:5035';
+  const backendBaseUrl = 'http://localhost:5036';
 
   before(() => {
     // Garantir preparação inicial da massa de testes determinística do Cartão 02

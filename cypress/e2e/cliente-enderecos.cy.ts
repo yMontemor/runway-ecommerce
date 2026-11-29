@@ -91,7 +91,7 @@ describe('Suíte E2E: Endereços do Cliente — RunWay (RF0026 / RN0021 / RN0022
 
     return cy.request({
       method: 'POST',
-      url: 'http://localhost:5035/api/clientes',
+      url: 'http://localhost:5036/api/clientes',
       body: {
         nome,
         email,
@@ -153,7 +153,7 @@ describe('Suíte E2E: Endereços do Cliente — RunWay (RF0026 / RN0021 / RN0022
   function consultarClientePorCodigoApi(codigo: string): Cypress.Chainable<any> {
     return cy.request({
       method: 'GET',
-      url: `http://localhost:5035/api/clientes?codigo=${encodeURIComponent(codigo)}`
+      url: `http://localhost:5036/api/clientes?codigo=${encodeURIComponent(codigo)}`
     }).then(res => {
       expect(res.status).to.eq(200);
       const lista = res.body as any[];
@@ -167,7 +167,7 @@ describe('Suíte E2E: Endereços do Cliente — RunWay (RF0026 / RN0021 / RN0022
   function consultarEnderecosClienteApi(codigo: string): Cypress.Chainable<any> {
     return cy.request({
       method: 'GET',
-      url: `http://localhost:5035/api/clientes/${encodeURIComponent(codigo)}/enderecos`
+      url: `http://localhost:5036/api/clientes/${encodeURIComponent(codigo)}/enderecos`
     }).then(res => {
       expect(res.status).to.eq(200);
       return res.body as any[];
@@ -537,7 +537,7 @@ describe('Suíte E2E: Endereços do Cliente — RunWay (RF0026 / RN0021 / RN0022
       // 6. Valida também no backend: envio de endereço sem campo obrigatório da RN0023 (ex: logradouro vazio) retorna HTTP 400
       cy.request({
         method: 'POST',
-        url: `http://localhost:5035/api/clientes/${cliente.codigo}/enderecos`,
+        url: `http://localhost:5036/api/clientes/${cliente.codigo}/enderecos`,
         failOnStatusCode: false,
         body: {
           nome: 'Identificação RF0026',

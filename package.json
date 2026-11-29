@@ -1,9 +1,12 @@
 {
   "scripts": {
     "build": "npm run build --prefix frontend",
-    "cy:run": "cypress run",
+    "cy:open": "node -e \"delete process.env.ELECTRON_RUN_AS_NODE; require('child_process').spawnSync('npx', ['cypress', 'open'], { stdio: 'inherit', shell: true });\"",
+    "cy:run": "node -e \"delete process.env.ELECTRON_RUN_AS_NODE; const args = process.argv.slice(1); const r = require('child_process').spawnSync('npx', ['cypress', 'run', ...args], { stdio: 'inherit', shell: true }); process.exit(r.status ?? 1);\" --",
+    "dev:backend": "dotnet run --project backend --launch-profile http",
+    "dev:frontend": "npm run dev --prefix frontend",
     "test:backend": "dotnet run --project backend --launch-profile testing",
-    "test:frontend": "npm run dev --prefix frontend",
+    "test:frontend": "npm run dev:testing --prefix frontend",
     "test:benchmark": "node tests/performance/benchmark_analise_rnf0011.js"
   },
   "devDependencies": {

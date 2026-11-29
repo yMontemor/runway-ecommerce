@@ -30,5 +30,9 @@ public class Cliente
 
     public Carrinho? Carrinho { get; set; }
 
+    public PreferenciaCliente? Preferencia { get; set; }
+
     public ICollection<Troca> Trocas { get; set; } = new List<Troca>();
+
+    public ICollection<ConversaChatbot> ConversasChatbot { get; set; } = new List<ConversaChatbot>();
 }

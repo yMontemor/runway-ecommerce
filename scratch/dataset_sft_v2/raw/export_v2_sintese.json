@@ -1,0 +1,2829 @@
+{
+  "gerado_em_utc": "2026-11-24T00:24:30.262Z",
+  "banco_origem": "runway",
+  "catalogo_total": 20,
+  "perfis_total": 4,
+  "itens_venda_validos_exportados": 147,
+  "feedbacks_reais_total": 3,
+  "catalogo": [
+    {
+      "codigo": "olympikus_corre_4",
+      "nome": "Corre 4",
+      "marca": "Olympikus",
+      "categoria": "TREINO DIÁRIO",
+      "categorias_secundarias": [
+        "LONGA DISTÂNCIA"
+      ],
+      "preco": "449.90",
+      "peso_gramas": 219,
+      "drop_mm": "8.0",
+      "cor": "Branco",
+      "tecnologias": [
+        "Eleva Pro 2.0",
+        "Gripper Plus",
+        "Oxitec 2.0",
+        "Palmilha NT-X"
+      ],
+      "descricao": "Versátil e ideal para treinos de rodagem e longões, com solado mais resistente ao desgaste — o queridinho dos brasileiros para longas distâncias e provas.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 2
+        },
+        {
+          "tamanho": 39,
+          "estoque": 9
+        },
+        {
+          "tamanho": 40,
+          "estoque": 17
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 20
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "nike_pegasus_41",
+      "nome": "Pegasus 41",
+      "marca": "Nike",
+      "categoria": "TREINO DIÁRIO",
+      "categorias_secundarias": [],
+      "preco": "550.99",
+      "peso_gramas": 297,
+      "drop_mm": "10.0",
+      "cor": "Branco",
+      "tecnologias": [
+        "Espuma ReactX",
+        "Unidades Air Zoom"
+      ],
+      "descricao": "Equilíbrio entre conforto e resposta, ideal para manter constância nos treinos do dia a dia.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 7
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 20
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "adidas_ultraboost_5",
+      "nome": "Ultraboost 5",
+      "marca": "Adidas",
+      "categoria": "TREINO DIÁRIO",
+      "categorias_secundarias": [],
+      "preco": "999.90",
+      "peso_gramas": 292,
+      "drop_mm": "10.0",
+      "cor": "Preto",
+      "tecnologias": [
+        "Light BOOST V2",
+        "Continental Rubber",
+        "Linear Energy Push"
+      ],
+      "descricao": "Retorno de energia com a espuma BOOST, boa opção para treinos regulares.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 9
+        }
+      ]
+    },
+    {
+      "codigo": "asics_nimbus_26",
+      "nome": "Gel-Nimbus 26",
+      "marca": "Asics",
+      "categoria": "TREINO DIÁRIO",
+      "categorias_secundarias": [
+        "LONGA DISTÂNCIA"
+      ],
+      "preco": "849.90",
+      "peso_gramas": 305,
+      "drop_mm": "8.0",
+      "cor": "Azul / Verde Neon",
+      "tecnologias": [
+        "PureGEL",
+        "FF BLAST PLUS ECO"
+      ],
+      "descricao": "Amortecimento em gel que reduz impacto, ideal para quem prioriza proteção articular.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 15
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "nike_vaporfly_4",
+      "nome": "ZoomX VaporFly 4",
+      "marca": "Nike",
+      "categoria": "COMPETIÇÃO",
+      "categorias_secundarias": [],
+      "preco": "1099.90",
+      "peso_gramas": 190,
+      "drop_mm": "6.0",
+      "cor": "Vermelho",
+      "tecnologias": [
+        "ZoomX",
+        "Placa Flyplate de carbono"
+      ],
+      "descricao": "Tênis de competição com resposta rápida e propulsão de placa de carbono.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 7
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "salomon_speedcross",
+      "nome": "Speedcross 6",
+      "marca": "Salomon",
+      "categoria": "TRAIL",
+      "categorias_secundarias": [],
+      "preco": "629.99",
+      "peso_gramas": 300,
+      "drop_mm": "10.0",
+      "cor": "Vermelho Corrida / Preto",
+      "tecnologias": [
+        "Contagrip",
+        "Construção voltada a terreno técnico"
+      ],
+      "descricao": "Trail técnico, solado agressivo para terrenos irregulares e lama.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 15
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "olympikus_corre_trilha_3",
+      "nome": "Corre Trilha 3",
+      "marca": "Olympikus",
+      "categoria": "TRAIL",
+      "categorias_secundarias": [],
+      "preco": "599.99",
+      "peso_gramas": 260,
+      "drop_mm": "8.0",
+      "cor": "Preto",
+      "tecnologias": [
+        "PY-VA",
+        "Vibram",
+        "Oxitec 2.0"
+      ],
+      "descricao": "Tênis leve para corrida off-road, indicado para estradas de terra, pedras e trilhas leves, com foco em tração, respirabilidade e retorno de energia.",
+      "variacoes": [
+        {
+          "tamanho": 37,
+          "estoque": 6
+        },
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 15
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "olympikus_corre_turbo",
+      "nome": "Corre Turbo",
+      "marca": "Olympikus",
+      "categoria": "VELOCIDADE",
+      "categorias_secundarias": [],
+      "preco": "699.99",
+      "peso_gramas": 234,
+      "drop_mm": "8.0",
+      "cor": "Bege",
+      "tecnologias": [
+        "NT-X 2.0",
+        "Oxilite",
+        "Gripper"
+      ],
+      "descricao": "O Corre Turbo é aquele parceiro ideal para os treinos mais intensos. Além de ser muito confortável, ele tem tudo que você precisa para elevar o seu desempenho e bater o seu recorde pessoal.",
+      "variacoes": [
+        {
+          "tamanho": 37,
+          "estoque": 6
+        },
+        {
+          "tamanho": 38,
+          "estoque": 7
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 9
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "olympikus_corre_5",
+      "nome": "Corre 5",
+      "marca": "Olympikus",
+      "categoria": "TREINO DIÁRIO",
+      "categorias_secundarias": [
+        "LONGA DISTÂNCIA"
+      ],
+      "preco": "599.99",
+      "peso_gramas": 217,
+      "drop_mm": "8.0",
+      "cor": "Preto / Branco",
+      "tecnologias": [
+        "Oxitec 2.0",
+        "Palmilha NT-X",
+        "Solado PY-VA",
+        "Borracha ULTRAX"
+      ],
+      "descricao": "Tênis versátil para rodagens, longões, treinos intensos e provas de diferentes distâncias.",
+      "variacoes": [
+        {
+          "tamanho": 37,
+          "estoque": 6
+        },
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "nike_vomero_18",
+      "nome": "Vomero 18",
+      "marca": "Nike",
+      "categoria": "LONGA DISTÂNCIA",
+      "categorias_secundarias": [
+        "TREINO DIÁRIO"
+      ],
+      "preco": "949.99",
+      "peso_gramas": 325,
+      "drop_mm": "10.0",
+      "cor": "Preto",
+      "tecnologias": [
+        "ZoomX",
+        "ReactX"
+      ],
+      "descricao": "Muito suporte no calcanhar e conforto para treinos diários e longas distâncias.",
+      "variacoes": [
+        {
+          "tamanho": 37,
+          "estoque": 6
+        },
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 15
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "saucony_triumph_23",
+      "nome": "Triumph 23",
+      "marca": "Saucony",
+      "categoria": "LONGA DISTÂNCIA",
+      "categorias_secundarias": [
+        "TREINO DIÁRIO"
+      ],
+      "preco": "1849.90",
+      "peso_gramas": 263,
+      "drop_mm": "10.0",
+      "cor": "Branco",
+      "tecnologias": [
+        "PWRRUN PB"
+      ],
+      "descricao": "O tênis mais acolchoado da Saucony, para corredores neutros que buscam amortecimento máximo.",
+      "variacoes": [
+        {
+          "tamanho": 37,
+          "estoque": 6
+        },
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "nike_vomero_plus",
+      "nome": "Vomero Plus",
+      "marca": "Nike",
+      "categoria": "LONGA DISTÂNCIA",
+      "categorias_secundarias": [
+        "TREINO DIÁRIO"
+      ],
+      "preco": "1234.99",
+      "peso_gramas": 292,
+      "drop_mm": "10.0",
+      "cor": "Azul Claro / Laranja",
+      "tecnologias": [
+        "ZoomX integral"
+      ],
+      "descricao": "Foco em conforto com espuma elástica e macia para treinos diários e longas distâncias.",
+      "variacoes": [
+        {
+          "tamanho": 37,
+          "estoque": 6
+        },
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "saucony_endorphin_speed_5",
+      "nome": "Endorphin Speed 5",
+      "marca": "Saucony",
+      "categoria": "VELOCIDADE",
+      "categorias_secundarias": [],
+      "preco": "1299.90",
+      "peso_gramas": 237,
+      "drop_mm": "8.0",
+      "cor": "Amarelo / Rosa",
+      "tecnologias": [
+        "PWRRUN PB",
+        "Placa de nylon"
+      ],
+      "descricao": "Placa de nylon + espuma PWRRUN PB, equilíbrio entre estabilidade e resposta para treinos de ritmo e velocidade.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 7
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "adidas_adizero_boston",
+      "nome": "Adizero Boston 13",
+      "marca": "Adidas",
+      "categoria": "VELOCIDADE",
+      "categorias_secundarias": [
+        "TREINO DIÁRIO"
+      ],
+      "preco": "1399.99",
+      "peso_gramas": 253,
+      "drop_mm": "6.0",
+      "cor": "Branco",
+      "tecnologias": [
+        "Lightstrike Pro",
+        "Energy Rods 2.0"
+      ],
+      "descricao": "Treinos de ritmo/tempo run e velocidade, mais leve que os modelos de treino diário.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 7
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 19
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        }
+      ]
+    },
+    {
+      "codigo": "adidas_adios_pro_4",
+      "nome": "Adios Pro 4",
+      "marca": "Adidas",
+      "categoria": "COMPETIÇÃO",
+      "categorias_secundarias": [],
+      "preco": "1699.90",
+      "peso_gramas": 200,
+      "drop_mm": "6.0",
+      "cor": "Roxo / Laranja",
+      "tecnologias": [
+        "Lightstrike Pro",
+        "Lightstrike",
+        "Energy Rods"
+      ],
+      "descricao": "Máquina de velocidade pronta para competir, cabedal confortável e espuma elástica em provas.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 7
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        }
+      ]
+    },
+    {
+      "codigo": "nike_alphafly_3",
+      "nome": "Alphafly 3",
+      "marca": "Nike",
+      "categoria": "COMPETIÇÃO",
+      "categorias_secundarias": [],
+      "preco": "2299.90",
+      "peso_gramas": 218,
+      "drop_mm": "8.0",
+      "cor": "Branco / Laranja",
+      "tecnologias": [
+        "ZoomX",
+        "Air Zoom",
+        "Placa de carbono"
+      ],
+      "descricao": "Sapato leve e extremamente rápido com ZoomX, Air Zoom e placa de carbono para maratonas e competições.",
+      "variacoes": [
+        {
+          "tamanho": 37,
+          "estoque": 6
+        },
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "saucony_endorphin_pro",
+      "nome": "Endorphin Pro",
+      "marca": "Saucony",
+      "categoria": "COMPETIÇÃO",
+      "categorias_secundarias": [],
+      "preco": "1799.90",
+      "peso_gramas": 212,
+      "drop_mm": "8.0",
+      "cor": "Branco / Azul",
+      "tecnologias": [
+        "PWRRUN PB",
+        "Placa de carbono"
+      ],
+      "descricao": "Placa de carbono full-length, foco em maratonas e provas de rua.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "adidas_terrex_agravic",
+      "nome": "Terrex Agravic Speed Ultra",
+      "marca": "Adidas",
+      "categoria": "TRAIL",
+      "categorias_secundarias": [
+        "COMPETIÇÃO"
+      ],
+      "preco": "1499.90",
+      "peso_gramas": 270,
+      "drop_mm": "8.0",
+      "cor": "Branco / Laranja",
+      "tecnologias": [
+        "Lightstrike Pro",
+        "Energy Rods",
+        "Continental"
+      ],
+      "descricao": "Modelo de competição da Adidas para trail longo.",
+      "variacoes": [
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        }
+      ]
+    },
+    {
+      "codigo": "nike_pegasus_trail",
+      "nome": "Pegasus Trail 5",
+      "marca": "Nike",
+      "categoria": "TRAIL",
+      "categorias_secundarias": [],
+      "preco": "1044.99",
+      "peso_gramas": 300,
+      "drop_mm": "9.5",
+      "cor": "Bege",
+      "tecnologias": [
+        "ReactX",
+        "All Terrain Compound (ATC)"
+      ],
+      "descricao": "Amortecimento confortável e tração aderente para trilhas com terrenos molhados e acidentados, com antepé mais largo para maior espaço e estabilidade.",
+      "variacoes": [
+        {
+          "tamanho": 37,
+          "estoque": 6
+        },
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 15
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 6
+        }
+      ]
+    },
+    {
+      "codigo": "nb_1080v15",
+      "nome": "NB 1080 V15",
+      "marca": "New Balance",
+      "categoria": "TREINO DIÁRIO",
+      "categorias_secundarias": [
+        "LONGA DISTÂNCIA"
+      ],
+      "preco": "1199.99",
+      "peso_gramas": 262,
+      "drop_mm": "6.0",
+      "cor": "Azul Celeste",
+      "tecnologias": [
+        "Infinion"
+      ],
+      "descricao": "Conforto, versatilidade e durabilidade para o uso cotidiano e treinos de volume.",
+      "variacoes": [
+        {
+          "tamanho": 37,
+          "estoque": 6
+        },
+        {
+          "tamanho": 38,
+          "estoque": 8
+        },
+        {
+          "tamanho": 39,
+          "estoque": 15
+        },
+        {
+          "tamanho": 40,
+          "estoque": 22
+        },
+        {
+          "tamanho": 41,
+          "estoque": 20
+        },
+        {
+          "tamanho": 42,
+          "estoque": 16
+        },
+        {
+          "tamanho": 43,
+          "estoque": 10
+        },
+        {
+          "tamanho": 44,
+          "estoque": 10
+        }
+      ]
+    }
+  ],
+  "perfis_anonimizados": [
+    {
+      "cliente_anon": "corredor_a2b766a8",
+      "preferencias": null,
+      "compras": [
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-12-14T15:45:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "saucony_triumph_23",
+          "nome": "Triumph 23",
+          "marca": "Saucony",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1849.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-12-14T15:45:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_terrex_agravic",
+          "nome": "Terrex Agravic Speed Ultra",
+          "marca": "Adidas",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1499.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-12-14T15:45:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "saucony_endorphin_speed_5",
+          "nome": "Endorphin Speed 5",
+          "marca": "Saucony",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1299.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-12-05T13:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_adios_pro_4",
+          "nome": "Adios Pro 4",
+          "marca": "Adidas",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1699.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-12-05T13:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nb_1080v15",
+          "nome": "NB 1080 V15",
+          "marca": "New Balance",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 2,
+          "preco_unitario": 1199.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-11-16T17:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_adizero_boston",
+          "nome": "Adizero Boston 13",
+          "marca": "Adidas",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1399.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-11-16T17:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_pegasus_trail",
+          "nome": "Pegasus Trail 5",
+          "marca": "Nike",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1044.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-11-08T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_alphafly_3",
+          "nome": "Alphafly 3",
+          "marca": "Nike",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 2299.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-11-08T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vomero_plus",
+          "nome": "Vomero Plus",
+          "marca": "Nike",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1234.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-11-08T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_ultraboost_5",
+          "nome": "Ultraboost 5",
+          "marca": "Adidas",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 999.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-10-21T16:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "saucony_endorphin_speed_5",
+          "nome": "Endorphin Speed 5",
+          "marca": "Saucony",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1299.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-10-21T16:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_trilha_3",
+          "nome": "Corre Trilha 3",
+          "marca": "Olympikus",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 599.99
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T11:45:38.916Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T08:09:08.068Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:41:16.760Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:38:40.902Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:37:37.456Z",
+          "status": "EM TROCA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:36:51.123Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:36:51.123Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:36:03.293Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:35:35.106Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:23:54.046Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:18:14.686Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:17:12.708Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:16:42.704Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:12:28.003Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T02:05:06.287Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:58:59.512Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:46:00.275Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:45:04.861Z",
+          "status": "EM TROCA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:44:16.911Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:44:16.911Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:43:34.365Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:43:06.666Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:39:28.873Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:26:33.789Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:25:36.883Z",
+          "status": "EM TROCA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:24:47.273Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:24:47.273Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:24:04.098Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:23:45.517Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:19:39.203Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:18:43.011Z",
+          "status": "EM TROCA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:18:04.624Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:18:04.624Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:17:25.436Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:17:02.730Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:13:36.436Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:10:54.226Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:10:17.315Z",
+          "status": "EM TROCA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:09:49.855Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:09:49.855Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:09:21.108Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:09:07.053Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T01:00:02.965Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:54:25.998Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:53:44.438Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:53:27.783Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:47:50.776Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:46:55.798Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:46:17.598Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:35:06.211Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:32:07.052Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:31:21.529Z",
+          "status": "EM TROCA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:30:41.407Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:30:41.407Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:30:12.976Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:29:58.116Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:22:52.927Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:22:27.232Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:19:26.975Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:18:31.947Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:15:22.120Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:14:34.647Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:14:34.647Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:14:08.781Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:13:55.971Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:11:34.796Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:11:11.748Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:11:11.748Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:10:49.843Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-20T00:10:30.655Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-19T23:47:44.158Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-19T23:45:02.445Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-19T23:40:01.383Z",
+          "status": "APROVADA",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-19T13:45:41.379Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_turbo",
+          "nome": "Corre Turbo",
+          "marca": "Olympikus",
+          "categoria": "VELOCIDADE",
+          "tamanho": 43,
+          "quantidade": 1,
+          "preco_unitario": 699.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-10-12T15:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "saucony_endorphin_pro",
+          "nome": "Endorphin Pro",
+          "marca": "Saucony",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1799.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-10-12T15:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vomero_18",
+          "nome": "Vomero 18",
+          "marca": "Nike",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 949.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-09-25T15:00:00.000Z",
+          "status": "EM TRANSPORTE",
+          "produto": "nike_vomero_18",
+          "nome": "Vomero 18",
+          "marca": "Nike",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 949.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-09-18T11:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_pegasus_41",
+          "nome": "Pegasus 41",
+          "marca": "Nike",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 550.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-09-18T11:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "salomon_speedcross",
+          "nome": "Speedcross 6",
+          "marca": "Salomon",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 629.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-09-09T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_turbo",
+          "nome": "Corre Turbo",
+          "marca": "Olympikus",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 2,
+          "preco_unitario": 699.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-09-09T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_adios_pro_4",
+          "nome": "Adios Pro 4",
+          "marca": "Adidas",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1699.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-08-22T12:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "saucony_triumph_23",
+          "nome": "Triumph 23",
+          "marca": "Saucony",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1849.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-08-14T16:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_terrex_agravic",
+          "nome": "Terrex Agravic Speed Ultra",
+          "marca": "Adidas",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 2,
+          "preco_unitario": 1499.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-08-05T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_5",
+          "nome": "Corre 5",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 2,
+          "preco_unitario": 599.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-07-19T17:15:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "saucony_endorphin_pro",
+          "nome": "Endorphin Pro",
+          "marca": "Saucony",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1799.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-07-19T17:15:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_adizero_boston",
+          "nome": "Adizero Boston 13",
+          "marca": "Adidas",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1399.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-07-08T13:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vomero_plus",
+          "nome": "Vomero Plus",
+          "marca": "Nike",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1234.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-07-08T13:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nb_1080v15",
+          "nome": "NB 1080 V15",
+          "marca": "New Balance",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1199.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-06-20T15:00:00.000Z",
+          "status": "TROCADO",
+          "produto": "olympikus_corre_5",
+          "nome": "Corre 5",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 599.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-06-11T13:00:00.000Z",
+          "status": "APROVADA",
+          "produto": "saucony_triumph_23",
+          "nome": "Triumph 23",
+          "marca": "Saucony",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1849.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-05-23T14:45:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_alphafly_3",
+          "nome": "Alphafly 3",
+          "marca": "Nike",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 2299.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-05-14T16:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "saucony_endorphin_speed_5",
+          "nome": "Endorphin Speed 5",
+          "marca": "Saucony",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1299.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-05-14T16:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_pegasus_trail",
+          "nome": "Pegasus Trail 5",
+          "marca": "Nike",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1044.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-05-06T12:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "asics_nimbus_26",
+          "nome": "Gel-Nimbus 26",
+          "marca": "Asics",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 2,
+          "preco_unitario": 849.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-04-26T17:00:00.000Z",
+          "status": "EM TROCA",
+          "produto": "saucony_endorphin_speed_5",
+          "nome": "Endorphin Speed 5",
+          "marca": "Saucony",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1299.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-04-21T11:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "salomon_speedcross",
+          "nome": "Speedcross 6",
+          "marca": "Salomon",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 629.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-04-15T15:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vomero_18",
+          "nome": "Vomero 18",
+          "marca": "Nike",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 2,
+          "preco_unitario": 949.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-04-07T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_ultraboost_5",
+          "nome": "Ultraboost 5",
+          "marca": "Adidas",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 999.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-04-07T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_adios_pro_4",
+          "nome": "Adios Pro 4",
+          "marca": "Adidas",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1699.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-03-24T16:15:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_turbo",
+          "nome": "Corre Turbo",
+          "marca": "Olympikus",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 2,
+          "preco_unitario": 699.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-03-18T13:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_terrex_agravic",
+          "nome": "Terrex Agravic Speed Ultra",
+          "marca": "Adidas",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1499.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-03-12T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vaporfly_4",
+          "nome": "ZoomX VaporFly 4",
+          "marca": "Nike",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1099.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-03-05T10:10:00.000Z",
+          "status": "EM TRANSPORTE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-02-25T18:00:00.000Z",
+          "status": "APROVADA",
+          "produto": "nike_vaporfly_4",
+          "nome": "ZoomX VaporFly 4",
+          "marca": "Nike",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1099.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-02-18T15:20:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-02-16T11:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_adizero_boston",
+          "nome": "Adizero Boston 13",
+          "marca": "Adidas",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1399.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-02-10T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vomero_plus",
+          "nome": "Vomero Plus",
+          "marca": "Nike",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1234.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-02-10T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_pegasus_trail",
+          "nome": "Pegasus Trail 5",
+          "marca": "Nike",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1044.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-01-22T16:45:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vaporfly_4",
+          "nome": "ZoomX VaporFly 4",
+          "marca": "Nike",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 2,
+          "preco_unitario": 1099.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2026-01-14T09:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_pegasus_41",
+          "nome": "Pegasus 41",
+          "marca": "Nike",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 550.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2025-12-22T17:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "saucony_endorphin_speed_5",
+          "nome": "Endorphin Speed 5",
+          "marca": "Saucony",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1299.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2025-12-19T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_trilha_3",
+          "nome": "Corre Trilha 3",
+          "marca": "Olympikus",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 2,
+          "preco_unitario": 599.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2025-12-10T11:15:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vaporfly_4",
+          "nome": "ZoomX VaporFly 4",
+          "marca": "Nike",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1099.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2025-12-10T11:15:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 2,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2025-12-08T15:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "saucony_triumph_23",
+          "nome": "Triumph 23",
+          "marca": "Saucony",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1849.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2025-11-25T16:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_turbo",
+          "nome": "Corre Turbo",
+          "marca": "Olympikus",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 699.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2025-11-25T16:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "salomon_speedcross",
+          "nome": "Speedcross 6",
+          "marca": "Salomon",
+          "categoria": "TRAIL",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 629.99
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2025-11-20T14:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vaporfly_4",
+          "nome": "ZoomX VaporFly 4",
+          "marca": "Nike",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1099.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2025-11-15T10:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_4",
+          "nome": "Corre 4",
+          "marca": "Olympikus",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 449.9
+        },
+        {
+          "origem_dado": "seed_analise_ped_anl",
+          "data": "2025-11-12T13:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vomero_18",
+          "nome": "Vomero 18",
+          "marca": "Nike",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 949.99
+        }
+      ]
+    },
+    {
+      "cliente_anon": "corredor_d5a234f9",
+      "preferencias": {
+        "numeracao_habitual": 42,
+        "objetivo_principal": "TRAIL",
+        "terreno_preferido": "TRAIL",
+        "marcas_preferidas": [
+          "Salomon",
+          "Nike",
+          "Asics",
+          "Olympikus"
+        ],
+        "orcamento_maximo": 1200
+      },
+      "compras": [
+        {
+          "origem_dado": "simulacao_demo_ped_chat",
+          "data": "2026-11-02T18:10:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vomero_18",
+          "nome": "Vomero 18",
+          "marca": "Nike",
+          "categoria": "LONGA DISTÂNCIA",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 949.99
+        },
+        {
+          "origem_dado": "simulacao_demo_ped_chat",
+          "data": "2026-10-12T11:20:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "asics_nimbus_26",
+          "nome": "Gel-Nimbus 26",
+          "marca": "Asics",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 849.9
+        },
+        {
+          "origem_dado": "simulacao_demo_ped_chat",
+          "data": "2026-09-05T16:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_pegasus_trail",
+          "nome": "Pegasus Trail 5",
+          "marca": "Nike",
+          "categoria": "TRAIL",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 1044.99
+        },
+        {
+          "origem_dado": "simulacao_demo_ped_chat",
+          "data": "2026-09-05T16:30:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_trilha_3",
+          "nome": "Corre Trilha 3",
+          "marca": "Olympikus",
+          "categoria": "TRAIL",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 599.99
+        },
+        {
+          "origem_dado": "simulacao_demo_ped_chat",
+          "data": "2026-08-10T14:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "salomon_speedcross",
+          "nome": "Speedcross 6",
+          "marca": "Salomon",
+          "categoria": "TRAIL",
+          "tamanho": 42,
+          "quantidade": 1,
+          "preco_unitario": 629.99
+        }
+      ]
+    },
+    {
+      "cliente_anon": "corredor_28e6aad2",
+      "preferencias": {
+        "numeracao_habitual": 38,
+        "objetivo_principal": "COMPETIÇÃO",
+        "terreno_preferido": "ASFALTO",
+        "marcas_preferidas": [
+          "Nike",
+          "Saucony",
+          "Adidas",
+          "Olympikus"
+        ],
+        "orcamento_maximo": 1800
+      },
+      "compras": [
+        {
+          "origem_dado": "simulacao_demo_ped_chat",
+          "data": "2026-11-08T19:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_adios_pro_4",
+          "nome": "Adios Pro 4",
+          "marca": "Adidas",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 38,
+          "quantidade": 1,
+          "preco_unitario": 1699.9
+        },
+        {
+          "origem_dado": "simulacao_demo_ped_chat",
+          "data": "2026-11-08T19:00:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "nike_vaporfly_4",
+          "nome": "ZoomX VaporFly 4",
+          "marca": "Nike",
+          "categoria": "COMPETIÇÃO",
+          "tamanho": 38,
+          "quantidade": 1,
+          "preco_unitario": 1099.9
+        },
+        {
+          "origem_dado": "simulacao_demo_ped_chat",
+          "data": "2026-10-20T09:50:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_adizero_boston",
+          "nome": "Adizero Boston 13",
+          "marca": "Adidas",
+          "categoria": "VELOCIDADE",
+          "tamanho": 38,
+          "quantidade": 1,
+          "preco_unitario": 1399.99
+        },
+        {
+          "origem_dado": "simulacao_demo_ped_chat",
+          "data": "2026-09-14T15:40:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "saucony_endorphin_speed_5",
+          "nome": "Endorphin Speed 5",
+          "marca": "Saucony",
+          "categoria": "VELOCIDADE",
+          "tamanho": 38,
+          "quantidade": 1,
+          "preco_unitario": 1299.9
+        },
+        {
+          "origem_dado": "simulacao_demo_ped_chat",
+          "data": "2026-08-18T10:15:00.000Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_turbo",
+          "nome": "Corre Turbo",
+          "marca": "Olympikus",
+          "categoria": "VELOCIDADE",
+          "tamanho": 38,
+          "quantidade": 1,
+          "preco_unitario": 699.99
+        }
+      ]
+    },
+    {
+      "cliente_anon": "corredor_1e5d024e",
+      "preferencias": null,
+      "compras": [
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-17T22:25:00.046Z",
+          "status": "TROCADO",
+          "produto": "adidas_ultraboost_5",
+          "nome": "Ultraboost 5",
+          "marca": "Adidas",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 43,
+          "quantidade": 1,
+          "preco_unitario": 999.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-17T22:20:26.797Z",
+          "status": "TROCADO",
+          "produto": "adidas_ultraboost_5",
+          "nome": "Ultraboost 5",
+          "marca": "Adidas",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 40,
+          "quantidade": 1,
+          "preco_unitario": 999.9
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-17T22:06:24.510Z",
+          "status": "ENTREGUE",
+          "produto": "nike_pegasus_41",
+          "nome": "Pegasus 41",
+          "marca": "Nike",
+          "categoria": "TREINO DIÁRIO",
+          "tamanho": 38,
+          "quantidade": 1,
+          "preco_unitario": 550.99
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-17T22:02:02.076Z",
+          "status": "ENTREGUE",
+          "produto": "olympikus_corre_trilha_3",
+          "nome": "Corre Trilha 3",
+          "marca": "Olympikus",
+          "categoria": "TRAIL",
+          "tamanho": 44,
+          "quantidade": 1,
+          "preco_unitario": 599.99
+        },
+        {
+          "origem_dado": "venda_real_rw",
+          "data": "2026-10-17T22:02:02.076Z",
+          "status": "ENTREGUE",
+          "produto": "adidas_adizero_boston",
+          "nome": "Adizero Boston 13",
+          "marca": "Adidas",
+          "categoria": "VELOCIDADE",
+          "tamanho": 41,
+          "quantidade": 1,
+          "preco_unitario": 1399.99
+        }
+      ]
+    }
+  ],
+  "feedbacks_reais": [
+    {
+      "avaliacao_id": 3,
+      "cliente_anon": "corredor_d5a234f9",
+      "codigo_conversa": "CHAT-20261123222302-F285BE",
+      "util": true,
+      "comentario": null,
+      "dt_avaliacao": "2026-11-23T22:26:43.955Z",
+      "versao_modelo": "runway-qwen3-qlora",
+      "pergunta": "Qual tênis você recomenda considerando o meu perfil?",
+      "resposta": "Como assistente especialista em tênis de corrida da RunWay, posso te ajudar a escolher um modelo com base nos critérios que mencionou. Se quiser, compartilhe mais detalhes sobre suas preferências (como estilo, terreno, uso frequente) e o tamanho ideal para obter uma recomendação personalizada!",
+      "produtos_recomendados": []
+    },
+    {
+      "avaliacao_id": 4,
+      "cliente_anon": "corredor_d5a234f9",
+      "codigo_conversa": "CHAT-20261123222511-7C3A8C",
+      "util": false,
+      "comentario": "Resposta validada",
+      "dt_avaliacao": "2026-11-23T22:26:44.040Z",
+      "versao_modelo": "runway-qwen3-qlora",
+      "pergunta": "Quero um tênis com placa de carbono até R$ 300.",
+      "resposta": "A RunWay não tem modelos com placa de carbono que custem menos de R$ 300, mas há opções mais acessíveis em outras categorias como Tênis Trail e Tênis Off Road. Se quiser recomendar algo específico, posso te ajudar a escolher um modelo dentro do seu orçamento!",
+      "produtos_recomendados": []
+    },
+    {
+      "avaliacao_id": 5,
+      "cliente_anon": "corredor_d5a234f9",
+      "codigo_conversa": "CHAT-20261123223358-1A902B",
+      "util": true,
+      "comentario": null,
+      "dt_avaliacao": "2026-11-23T23:03:22.453Z",
+      "versao_modelo": "runway-qwen3-qlora",
+      "pergunta": "Considerando meu histórico de compras e minhas preferências, qual tênis você me recomenda e por quê?",
+      "resposta": "Seu perfil é TRAIL, tam. 42, terreno: TRAIL; historico: Nike Vomero 18 (LONGA DISTÂNCIA), Asics Gel-Nimbus 26 (TREINO DIÁRIO), Nike Pegasus Trail 5 (TRAIL, tam 42), Olympikus Corre Trilha 3 (TRAIL, tam 42), Salomon Speedcross 6 (TRAIL, tam 42). Recomendo o **Olympikus Corre Trilha 3**. O modelo tem drop de 8mm e é ideal para terrenos técnicos com resistência ao desgaste em áreas duras ou com curvas agressivas. A tecnologia Py-VA oferece uma resposta mais equilibrada, enquanto o design da tênis garante conforto durante longas distâncias de treino.",
+      "produtos_recomendados": [
+        "olympikus_corre_trilha_3",
+        "salomon_speedcross",
+        "nike_pegasus_trail"
+      ]
+    }
+  ]
+}

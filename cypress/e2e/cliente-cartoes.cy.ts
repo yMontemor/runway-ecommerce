@@ -98,7 +98,7 @@ describe('Suíte E2E: Cartões de Crédito do Cliente — RunWay (RF0027 / RN002
 
     return cy.request({
       method: 'POST',
-      url: 'http://localhost:5035/api/clientes',
+      url: 'http://localhost:5036/api/clientes',
       body: {
         nome,
         email,
@@ -167,7 +167,7 @@ describe('Suíte E2E: Cartões de Crédito do Cliente — RunWay (RF0027 / RN002
   }>): Cypress.Chainable<any> {
     return cy.request({
       method: 'POST',
-      url: `http://localhost:5035/api/clientes/${encodeURIComponent(codigoCliente)}/cartoes`,
+      url: `http://localhost:5036/api/clientes/${encodeURIComponent(codigoCliente)}/cartoes`,
       body: {
         bandeiraId: dados?.bandeiraId || 1, // Visa
         numeroCartao: dados?.numeroCartao || '4111111111111111',
@@ -188,7 +188,7 @@ describe('Suíte E2E: Cartões de Crédito do Cliente — RunWay (RF0027 / RN002
   function consultarCartoesClienteApi(codigo: string): Cypress.Chainable<any> {
     return cy.request({
       method: 'GET',
-      url: `http://localhost:5035/api/clientes/${encodeURIComponent(codigo)}/cartoes`
+      url: `http://localhost:5036/api/clientes/${encodeURIComponent(codigo)}/cartoes`
     }).then(res => {
       expect(res.status).to.eq(200);
       return res.body as any[];
@@ -516,7 +516,7 @@ describe('Suíte E2E: Cartões de Crédito do Cliente — RunWay (RF0027 / RN002
       // A. Sem número de cartão
       cy.request({
         method: 'POST',
-        url: `http://localhost:5035/api/clientes/${cliente.codigo}/cartoes`,
+        url: `http://localhost:5036/api/clientes/${cliente.codigo}/cartoes`,
         failOnStatusCode: false,
         body: {
           bandeiraId: 1,
@@ -532,7 +532,7 @@ describe('Suíte E2E: Cartões de Crédito do Cliente — RunWay (RF0027 / RN002
       // B. Sem nome impresso
       cy.request({
         method: 'POST',
-        url: `http://localhost:5035/api/clientes/${cliente.codigo}/cartoes`,
+        url: `http://localhost:5036/api/clientes/${cliente.codigo}/cartoes`,
         failOnStatusCode: false,
         body: {
           bandeiraId: 1,
@@ -548,7 +548,7 @@ describe('Suíte E2E: Cartões de Crédito do Cliente — RunWay (RF0027 / RN002
       // C. Sem bandeira (bandeiraId <= 0)
       cy.request({
         method: 'POST',
-        url: `http://localhost:5035/api/clientes/${cliente.codigo}/cartoes`,
+        url: `http://localhost:5036/api/clientes/${cliente.codigo}/cartoes`,
         failOnStatusCode: false,
         body: {
           bandeiraId: 0, // VAZIO / INVÁLIDO
@@ -564,7 +564,7 @@ describe('Suíte E2E: Cartões de Crédito do Cliente — RunWay (RF0027 / RN002
       // D. Sem código de segurança (CVV)
       cy.request({
         method: 'POST',
-        url: `http://localhost:5035/api/clientes/${cliente.codigo}/cartoes`,
+        url: `http://localhost:5036/api/clientes/${cliente.codigo}/cartoes`,
         failOnStatusCode: false,
         body: {
           bandeiraId: 1,
@@ -629,7 +629,7 @@ describe('Suíte E2E: Cartões de Crédito do Cliente — RunWay (RF0027 / RN002
       // Envia via API real um payload de cartão com bandeiraId inexistente (ex: 99999)
       cy.request({
         method: 'POST',
-        url: `http://localhost:5035/api/clientes/${cliente.codigo}/cartoes`,
+        url: `http://localhost:5036/api/clientes/${cliente.codigo}/cartoes`,
         failOnStatusCode: false,
         body: {
           bandeiraId: 99999, // BANDEIRA INEXISTENTE NO BANCO DE DADOS

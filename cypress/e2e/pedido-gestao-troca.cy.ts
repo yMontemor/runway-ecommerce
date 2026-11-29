@@ -8,7 +8,7 @@ describe('Suíte E2E: Gestão Administrativa de Pedidos e Ciclo de Trocas (Cená
     cy.task('ajustarEstoqueVariacao', { variacaoId: 4, quantidade: 20 });
     cy.task('ajustarEstoqueVariacao', { variacaoId: 5, quantidade: 20 });
     cy.task('ajustarEstoqueVariacao', { variacaoId: 10, quantidade: 20 });
-    cy.request({ method: 'DELETE', url: 'http://localhost:5035/api/carrinho/CLI-0005', failOnStatusCode: false });
+    cy.request({ method: 'DELETE', url: 'http://localhost:5036/api/carrinho/CLI-0005', failOnStatusCode: false });
 
     // Intercepts de APIs reais do RunWay
     cy.intercept('GET', '**/api/clientes').as('getClientes');
@@ -36,7 +36,7 @@ describe('Suíte E2E: Gestão Administrativa de Pedidos e Ciclo de Trocas (Cená
       // Limpar carrinho prévio do cliente (persistido e localStorage)
       cy.request({
         method: 'DELETE',
-        url: `http://localhost:5035/api/carrinho/${clienteCodigo}`,
+        url: `http://localhost:5036/api/carrinho/${clienteCodigo}`,
         failOnStatusCode: false
       });
       cy.window().then((win) => {
@@ -49,7 +49,7 @@ describe('Suíte E2E: Gestão Administrativa de Pedidos e Ciclo de Trocas (Cená
     cy.task('ajustarEstoqueVariacao', { variacaoId: 4, quantidade: 20 });
     cy.task('ajustarEstoqueVariacao', { variacaoId: 5, quantidade: 20 });
     cy.task('ajustarEstoqueVariacao', { variacaoId: 10, quantidade: 20 });
-    cy.request({ method: 'DELETE', url: 'http://localhost:5035/api/carrinho/CLI-0005', failOnStatusCode: false });
+    cy.request({ method: 'DELETE', url: 'http://localhost:5036/api/carrinho/CLI-0005', failOnStatusCode: false });
   });
 
   /**
@@ -199,7 +199,7 @@ describe('Suíte E2E: Gestão Administrativa de Pedidos e Ciclo de Trocas (Cená
       // 3. Testar rejeição pelo backend via POST /api/trocas para status EM PROCESSAMENTO
       cy.request({
         method: 'POST',
-        url: 'http://localhost:5035/api/trocas',
+        url: 'http://localhost:5036/api/trocas',
         failOnStatusCode: false,
         body: {
           codigoCliente: clienteCodigo,
@@ -225,7 +225,7 @@ describe('Suíte E2E: Gestão Administrativa de Pedidos e Ciclo de Trocas (Cená
 
       cy.request({
         method: 'POST',
-        url: 'http://localhost:5035/api/trocas',
+        url: 'http://localhost:5036/api/trocas',
         failOnStatusCode: false,
         body: {
           codigoCliente: clienteCodigo,
@@ -250,7 +250,7 @@ describe('Suíte E2E: Gestão Administrativa de Pedidos e Ciclo de Trocas (Cená
 
       cy.request({
         method: 'POST',
-        url: 'http://localhost:5035/api/trocas',
+        url: 'http://localhost:5036/api/trocas',
         failOnStatusCode: false,
         body: {
           codigoCliente: clienteCodigo,

@@ -23,7 +23,7 @@
 
 describe('Cenário 8 — Validação de Desempenho RNF0011 no Cypress (Consultas <= 1.000 ms)', { retries: 0 }, () => {
   const LIMITE_RNF0011_MS = 1000.0;
-  const API_BASE_URL = 'http://localhost:5035';
+  const API_BASE_URL = 'http://localhost:5036';
 
   before(() => {
     // 1. Confirmar isolamento rigoroso no banco runway_test

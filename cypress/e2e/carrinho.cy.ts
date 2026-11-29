@@ -6,7 +6,7 @@ describe('Cenário 1: Carrinho com múltiplos produtos, alteração de quantidad
     cy.task('ajustarEstoqueVariacao', { variacaoId: 4, quantidade: 20 });
 
     // Limpar carrinhos de clientes de teste adicionais para evitar reservas concorrentes
-    cy.request({ method: 'DELETE', url: 'http://localhost:5035/api/carrinho/CLI-0005', failOnStatusCode: false });
+    cy.request({ method: 'DELETE', url: 'http://localhost:5036/api/carrinho/CLI-0005', failOnStatusCode: false });
 
     // Intercepts de APIs reais
     cy.intercept('GET', '**/api/clientes').as('getClientes');
@@ -26,7 +26,7 @@ describe('Cenário 1: Carrinho com múltiplos produtos, alteração de quantidad
       // Limpar carrinho prévio se houver (persistido e localStorage)
       cy.request({
         method: 'DELETE',
-        url: `http://localhost:5035/api/carrinho/${clienteCodigo}`,
+        url: `http://localhost:5036/api/carrinho/${clienteCodigo}`,
         failOnStatusCode: false
       });
       cy.window().then((win) => {
@@ -38,7 +38,7 @@ describe('Cenário 1: Carrinho com múltiplos produtos, alteração de quantidad
   afterEach(() => {
     // Restaurar estoque original da variação 4 (Corre 4 tam 41) para 20
     cy.task('ajustarEstoqueVariacao', { variacaoId: 4, quantidade: 20 });
-    cy.request({ method: 'DELETE', url: 'http://localhost:5035/api/carrinho/CLI-0005', failOnStatusCode: false });
+    cy.request({ method: 'DELETE', url: 'http://localhost:5036/api/carrinho/CLI-0005', failOnStatusCode: false });
   });
 
   // =========================================================================
@@ -238,8 +238,8 @@ describe('Cenário 1: Carrinho com múltiplos produtos, alteração de quantidad
     cy.obterClientePrincipal('ana.silva@email.com').then((clienteA) => {
       cy.obterClientePrincipal('carlos.mendes@email.com').then((clienteB) => {
         // Limpar carrinhos prévios
-        cy.request({ method: 'DELETE', url: `http://localhost:5035/api/carrinho/${clienteA.codigo}`, failOnStatusCode: false });
-        cy.request({ method: 'DELETE', url: `http://localhost:5035/api/carrinho/${clienteB.codigo}`, failOnStatusCode: false });
+        cy.request({ method: 'DELETE', url: `http://localhost:5036/api/carrinho/${clienteA.codigo}`, failOnStatusCode: false });
+        cy.request({ method: 'DELETE', url: `http://localhost:5036/api/carrinho/${clienteB.codigo}`, failOnStatusCode: false });
 
         // 2. Adicionar o Corre 4 (tam 41, 1 unidade) ao carrinho de Ana pela interface
         cy.get('[data-cy="nav-catalogo"]').click();
@@ -297,7 +297,7 @@ describe('Cenário 1: Carrinho com múltiplos produtos, alteração de quantidad
         // Limpar carrinho de Carlos ao finalizar o teste
         cy.request({
           method: 'DELETE',
-          url: `http://localhost:5035/api/carrinho/${clienteB.codigo}`,
+          url: `http://localhost:5036/api/carrinho/${clienteB.codigo}`,
           failOnStatusCode: false
         });
       });

@@ -1,0 +1,22 @@
+{
+  "total_unicos": 76,
+  "train_total": 63,
+  "val_total": 13,
+  "distribuicao_train": {
+    "relevante": 37,
+    "contraditoria": 10,
+    "absurda": 8,
+    "fora_contexto": 8
+  },
+  "distribuicao_val": {
+    "relevante": 7,
+    "contraditoria": 2,
+    "absurda": 2,
+    "fora_contexto": 2
+  },
+  "origens": {
+    "sintetico_catalogo": 73,
+    "venda_real": 1,
+    "sintetico_perfil": 2
+  }
+}

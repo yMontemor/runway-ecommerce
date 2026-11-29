@@ -1,0 +1,375 @@
+// ==============================================================================
+// RunWay E-Commerce — Diagrama Entidade-Relacionamento Físico Definitivo (DBML)
+// Disciplina: Laboratório de Engenharia de Software (LES) — FATEC
+// Banco de Dados: PostgreSQL (database: runway, schema: public)
+// Ferramenta: Compatível com dbdiagram.io
+// Total de tabelas de negócio: 17
+// Total de relacionamentos por FK: 24
+// Nota técnica: A tabela técnica __EFMigrationsHistory foi excluída deste DER.
+// ==============================================================================
+
+Project runway_ecommerce {
+  database_type: 'PostgreSQL'
+  Note: '''
+    # RunWay — E-Commerce Especializado em Tênis de Corrida
+    Modelagem física completa e atualizada do banco de dados relacional PostgreSQL.
+    Auditoria técnica baseada no catálogo do PostgreSQL e no Entity Framework Core.
+  '''
+}
+
+Table BANDEIRA {
+  id integer [pk, increment, not null]
+  nome varchar(30) [not null, unique]
+  ativo boolean [not null, default: true]
+
+  Note: 'Tabela de domínio de bandeiras de cartão de crédito aceitas na plataforma.'
+}
+
+Table CARRINHO {
+  id integer [pk, increment, not null]
+  cliente_id integer [not null, unique]
+  dt_criacao timestamptz [not null]
+  dt_atualizacao timestamptz [not null]
+  dt_expiracao timestamptz [not null]
+
+  Note: 'Carrinho de compras persistente por cliente. Possui restrição CHECK (dt_expiracao >= dt_criacao). Restrições CHECK: [chk_carrinho_datas: ((dt_expiracao >= dt_criacao))]'
+}
+
+Table CARTAO {
+  id integer [pk, increment, not null]
+  cliente_id integer [not null]
+  bandeira_id integer [not null]
+  numero_cartao varchar(20) [not null]
+  nome_impresso varchar(100) [not null]
+  dt_validade varchar(7) [not null]
+  cvv varchar(4) [not null, note: 'Código CVV armazenado em texto (ponto de atenção de segurança para escopo acadêmico)']
+  preferencial boolean [not null, default: false]
+
+  Note: 'Cartão de crédito salvo na carteira do cliente. Contém número mascarado, validade e CVV.'
+}
+
+Table CLIENTE {
+  id integer [pk, increment, not null]
+  codigo varchar(20) [not null, unique]
+  nome varchar(150) [not null]
+  email varchar(255) [not null, unique]
+  cpf varchar(11) [not null, unique]
+  genero varchar(30) [not null]
+  dt_nasc date [not null]
+  senha_hash varchar(255) [not null]
+  ranking integer [not null, default: 1]
+  ativo boolean [not null, default: true]
+
+  Note: 'Entidade central de clientes cadastrados, com credenciais, identificação civil e ranking.'
+}
+
+Table CUPOM {
+  id integer [pk, increment, not null]
+  codigo varchar(50) [not null, unique]
+  tipo varchar(20) [not null]
+  valor numeric(10,2) [not null]
+  cliente_id integer
+
+  Note: 'Cupons de desconto (promocionais públicos ou cupons de troca gerados para clientes).'
+}
+
+Table ENDERECO {
+  id integer [pk, increment, not null]
+  cliente_id integer [not null]
+  nome varchar(80) [not null]
+  tipo_residencia varchar(30) [not null]
+  tipo_logradouro varchar(30) [not null]
+  logradouro varchar(150) [not null]
+  numero varchar(20) [not null]
+  complemento varchar(100)
+  bairro varchar(100) [not null]
+  cep varchar(8) [not null]
+  cidade varchar(100) [not null]
+  estado varchar(50) [not null]
+  pais varchar(60) [not null]
+  observacoes varchar(255)
+  residencial boolean [not null, default: false]
+  entrega boolean [not null, default: false]
+  cobranca boolean [not null, default: false]
+
+  Note: 'Endereços múltiplos do cliente para entrega, cobrança e residência.'
+}
+
+Table ESTOQUE {
+  id integer [pk, increment, not null]
+  produto_variacao_id integer [not null, unique]
+  quantidade integer [not null, default: 0]
+
+  Note: 'Controle de saldo de estoque por variação de produto. Possui restrição CHECK (quantidade >= 0). Restrições CHECK: [chk_estoque_quantidade_nao_negativa: ((quantidade >= 0))]'
+}
+
+Table ITEM_CARRINHO {
+  id integer [pk, increment, not null]
+  carrinho_id integer [not null]
+  produto_variacao_id integer [not null]
+  quantidade integer [not null]
+  dt_adicionado timestamptz [not null]
+
+  indexes {
+    (carrinho_id, produto_variacao_id) [unique, name: 'uq_item_carrinho_variacao']
+  }
+
+  Note: 'Variações de produtos adicionadas ao carrinho. Restrição CHECK (quantidade > 0). Restrições CHECK: [chk_item_carrinho_quantidade: ((quantidade > 0))]'
+}
+
+Table ITEM_PEDIDO {
+  id integer [pk, increment, not null]
+  pedido_id integer [not null]
+  produto_variacao_id integer [not null]
+  quantidade integer [not null]
+  preco_unitario numeric(10,2) [not null]
+
+  Note: 'Itens faturados no pedido com quantidade e preço unitário congelado no momento da compra.'
+}
+
+Table ITEM_TROCA {
+  id integer [pk, increment, not null]
+  troca_id integer [not null]
+  item_pedido_id integer [not null]
+  produto_variacao_id integer [not null]
+  quantidade integer [not null]
+  preco_unitario numeric(10,2) [not null]
+  subtotal numeric(10,2) [not null]
+
+  Note: 'Itens devolvidos/trocados de um pedido, com controle de retorno físico ao estoque.'
+}
+
+Table LOG_AUDITORIA {
+  id bigint [pk, increment, not null]
+  entidade varchar(50) [not null]
+  registro_id varchar(50) [not null]
+  operacao varchar(20) [not null]
+  dados_alterados jsonb [not null, note: 'Snapshot JSON com estado anterior e novo da entidade auditada']
+  dt_hora timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  usuario_responsavel varchar(100) [not null]
+
+  Note: 'Trilha de auditoria desacoplada. Registra alterações com dados em jsonb sem FKs.'
+}
+
+Table PAGAMENTO_PEDIDO {
+  id integer [pk, increment, not null]
+  pedido_id integer [not null]
+  forma_pagamento varchar(30) [not null]
+  valor numeric(10,2) [not null]
+  cartao_id integer
+  cupom_id integer [unique]
+  bandeira_id integer
+  cartao_nome_impresso varchar(100)
+  cartao_ultimos_digitos varchar(4)
+
+  Note: 'Rateio e forma de quitação financeira. Possui restrição CHECK avançada (chk_pagamento_origem). Restrições CHECK: [chk_pagamento_origem: (((((forma_pagamento)::text = \'CARTAO_CREDITO\'::text) AND (cartao_id IS NOT NULL) AND (cupom_id IS NULL) AND (bandeira_id IS NULL) AND (cartao_ultimos_digitos IS NULL) AND (cartao_nome_impresso IS NULL)) OR (((forma_pagamento)::text = \'CARTAO_CREDITO\'::text) AND (cartao_id IS NULL) AND (cupom_id IS NULL) AND (bandeira_id IS NOT NULL) AND (cartao_ultimos_digitos IS NOT NULL) AND (cartao_nome_impresso IS NOT NULL)) OR (((forma_pagamento)::text = ANY ((ARRAY[\'CUPOM_PROMOCIONAL\'::character varying, \'CUPOM_TROCA\'::character varying])::text[])) AND (cupom_id IS NOT NULL) AND (cartao_id IS NULL) AND (bandeira_id IS NULL) AND (cartao_ultimos_digitos IS NULL) AND (cartao_nome_impresso IS NULL))))]'
+}
+
+Table PEDIDO {
+  id integer [pk, increment, not null]
+  codigo varchar(30) [not null, unique]
+  cliente_id integer [not null]
+  endereco_entrega_id integer
+  dt_pedido timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  status varchar(30) [not null, default: 'EM PROCESSAMENTO']
+  subtotal numeric(10,2) [not null]
+  valor_frete numeric(10,2) [not null]
+  valor_total numeric(10,2) [not null]
+  entrega_bairro varchar(100) [not null]
+  entrega_cep varchar(8) [not null]
+  entrega_cidade varchar(100) [not null]
+  entrega_complemento varchar(100)
+  entrega_estado varchar(50) [not null]
+  entrega_logradouro varchar(150) [not null]
+  entrega_numero varchar(20) [not null]
+  entrega_observacoes varchar(255)
+  entrega_pais varchar(60) [not null]
+  entrega_tipo_logradouro varchar(30) [not null]
+  entrega_tipo_residencia varchar(30) [not null]
+
+  Note: 'Registro mestre de venda, status e snapshot completo dos dados de entrega no momento do pedido.'
+}
+
+Table PRODUTO {
+  id integer [pk, increment, not null]
+  codigo varchar(50) [not null, unique]
+  nome varchar(150) [not null]
+  marca varchar(60) [not null]
+  categoria varchar(50) [not null, note: 'Categoria funcional textual única (diferente da cardinalidade N:N do RN0012 original)']
+  preco numeric(10,2) [not null]
+  descricao text [not null]
+  imagem_url varchar(255) [not null]
+  ativo boolean [not null, default: true]
+
+  Note: 'Catálogo de tênis de corrida com especificações gerais (marca, categoria, preço, imagem).'
+}
+
+Table PRODUTO_VARIACAO {
+  id integer [pk, increment, not null]
+  produto_id integer [not null]
+  tamanho integer [not null]
+  ativo boolean [not null, default: true]
+
+  indexes {
+    (produto_id, tamanho) [unique, name: 'uq_produto_variacao_tamanho']
+  }
+
+  Note: 'Grade de calçados (SKU por tamanho numérico de cada tênis).'
+}
+
+Table TELEFONE {
+  id integer [pk, increment, not null]
+  cliente_id integer [not null, unique]
+  tipo varchar(20) [not null]
+  ddd varchar(2) [not null]
+  numero varchar(9) [not null]
+
+  Note: 'Telefone oficial de contato do cliente. Relação física 1:1 via restrição UNIQUE em cliente_id.'
+}
+
+Table TROCA {
+  id integer [pk, increment, not null]
+  codigo varchar(30) [not null, unique]
+  pedido_id integer [not null]
+  cliente_id integer [not null]
+  status varchar(30) [not null, default: 'EM TROCA']
+  tipo varchar(20) [not null, default: 'PARCIAL']
+  motivo varchar(500) [not null]
+  valor_total numeric(10,2) [not null]
+  dt_solicitacao timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  dt_autorizacao timestamptz
+  admin_autorizacao varchar(100)
+  dt_recebimento timestamptz
+  admin_recebimento varchar(100)
+  retornou_ao_estoque boolean
+  cupom_id integer [unique]
+  notificacao_cliente varchar(1000)
+  dt_notificacao timestamptz
+
+  Note: 'Processo e fluxo de troca/devolução de pedidos, gerando eventual cupom de troca.'
+}
+
+// ==============================================================================
+// AGRUPAMENTO DE TABELAS POR MÓDULOS DE NEGÓCIO
+// ==============================================================================
+
+TableGroup ClientesECadastros {
+  CLIENTE
+  TELEFONE
+  ENDERECO
+}
+
+TableGroup CatalogoEEstoque {
+  PRODUTO
+  PRODUTO_VARIACAO
+  ESTOQUE
+}
+
+TableGroup CarrinhoDeCompras {
+  CARRINHO
+  ITEM_CARRINHO
+}
+
+TableGroup PedidosEVendas {
+  PEDIDO
+  ITEM_PEDIDO
+}
+
+TableGroup PagamentosECartoes {
+  BANDEIRA
+  CARTAO
+  PAGAMENTO_PEDIDO
+}
+
+TableGroup Cupons {
+  CUPOM
+}
+
+TableGroup TrocasEDevolucoes {
+  TROCA
+  ITEM_TROCA
+}
+
+TableGroup Auditoria {
+  LOG_AUDITORIA
+}
+
+// ==============================================================================
+// RELACIONAMENTOS FÍSICOS (24 CHAVES ESTRANGEIRAS)
+// Legenda de cardinalidade:
+// > : Many-to-One (1:N ou N:1 no sentido filho > pai)
+// - : One-to-One (1:1 quando há restrição UNIQUE no filho)
+// ==============================================================================
+
+// 1. CARRINHO.cliente_id -> CLIENTE.id (1:1, Obrigatório)
+Ref: CARRINHO.cliente_id - CLIENTE.id [delete: restrict]
+
+// 2. CARTAO.bandeira_id -> BANDEIRA.id (1:N, Obrigatório)
+Ref: CARTAO.bandeira_id > BANDEIRA.id [delete: restrict]
+
+// 3. CARTAO.cliente_id -> CLIENTE.id (1:N, Obrigatório)
+Ref: CARTAO.cliente_id > CLIENTE.id [delete: restrict]
+
+// 4. CUPOM.cliente_id -> CLIENTE.id (1:N, Opcional)
+Ref: CUPOM.cliente_id > CLIENTE.id [delete: restrict]
+
+// 5. ENDERECO.cliente_id -> CLIENTE.id (1:N, Obrigatório)
+Ref: ENDERECO.cliente_id > CLIENTE.id [delete: restrict]
+
+// 6. ESTOQUE.produto_variacao_id -> PRODUTO_VARIACAO.id (1:1, Obrigatório)
+Ref: ESTOQUE.produto_variacao_id - PRODUTO_VARIACAO.id [delete: restrict]
+
+// 7. ITEM_CARRINHO.carrinho_id -> CARRINHO.id (1:N, Obrigatório)
+Ref: ITEM_CARRINHO.carrinho_id > CARRINHO.id [delete: cascade]
+
+// 8. ITEM_CARRINHO.produto_variacao_id -> PRODUTO_VARIACAO.id (1:N, Obrigatório)
+Ref: ITEM_CARRINHO.produto_variacao_id > PRODUTO_VARIACAO.id [delete: restrict]
+
+// 9. ITEM_PEDIDO.pedido_id -> PEDIDO.id (1:N, Obrigatório)
+Ref: ITEM_PEDIDO.pedido_id > PEDIDO.id [delete: restrict]
+
+// 10. ITEM_PEDIDO.produto_variacao_id -> PRODUTO_VARIACAO.id (1:N, Obrigatório)
+Ref: ITEM_PEDIDO.produto_variacao_id > PRODUTO_VARIACAO.id [delete: restrict]
+
+// 11. ITEM_TROCA.item_pedido_id -> ITEM_PEDIDO.id (1:N, Obrigatório)
+Ref: ITEM_TROCA.item_pedido_id > ITEM_PEDIDO.id [delete: restrict]
+
+// 12. ITEM_TROCA.produto_variacao_id -> PRODUTO_VARIACAO.id (1:N, Obrigatório)
+Ref: ITEM_TROCA.produto_variacao_id > PRODUTO_VARIACAO.id [delete: restrict]
+
+// 13. ITEM_TROCA.troca_id -> TROCA.id (1:N, Obrigatório)
+Ref: ITEM_TROCA.troca_id > TROCA.id [delete: cascade]
+
+// 14. PAGAMENTO_PEDIDO.bandeira_id -> BANDEIRA.id (1:N, Opcional)
+Ref: PAGAMENTO_PEDIDO.bandeira_id > BANDEIRA.id [delete: restrict]
+
+// 15. PAGAMENTO_PEDIDO.cartao_id -> CARTAO.id (1:N, Opcional)
+Ref: PAGAMENTO_PEDIDO.cartao_id > CARTAO.id [delete: restrict]
+
+// 16. PAGAMENTO_PEDIDO.cupom_id -> CUPOM.id (1:1, Opcional)
+Ref: PAGAMENTO_PEDIDO.cupom_id - CUPOM.id [delete: restrict]
+
+// 17. PAGAMENTO_PEDIDO.pedido_id -> PEDIDO.id (1:N, Obrigatório)
+Ref: PAGAMENTO_PEDIDO.pedido_id > PEDIDO.id [delete: restrict]
+
+// 18. PEDIDO.cliente_id -> CLIENTE.id (1:N, Obrigatório)
+Ref: PEDIDO.cliente_id > CLIENTE.id [delete: restrict]
+
+// 19. PEDIDO.endereco_entrega_id -> ENDERECO.id (1:N, Opcional)
+Ref: PEDIDO.endereco_entrega_id > ENDERECO.id [delete: restrict]
+
+// 20. PRODUTO_VARIACAO.produto_id -> PRODUTO.id (1:N, Obrigatório)
+Ref: PRODUTO_VARIACAO.produto_id > PRODUTO.id [delete: restrict]
+
+// 21. TELEFONE.cliente_id -> CLIENTE.id (1:1, Obrigatório)
+Ref: TELEFONE.cliente_id - CLIENTE.id [delete: restrict]
+
+// 22. TROCA.cliente_id -> CLIENTE.id (1:N, Obrigatório)
+Ref: TROCA.cliente_id > CLIENTE.id [delete: restrict]
+
+// 23. TROCA.cupom_id -> CUPOM.id (1:1, Opcional)
+Ref: TROCA.cupom_id - CUPOM.id [delete: restrict]
+
+// 24. TROCA.pedido_id -> PEDIDO.id (1:N, Obrigatório)
+Ref: TROCA.pedido_id > PEDIDO.id [delete: restrict]
+

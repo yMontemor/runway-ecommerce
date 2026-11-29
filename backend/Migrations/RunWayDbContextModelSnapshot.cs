@@ -28,6 +28,50 @@ namespace RunWay.Api.Migrations
 
             modelBuilder.HasSequence("troca_codigo_seq");
 
+            modelBuilder.Entity("RunWay.Api.Models.AvaliacaoChatbot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cliente_id");
+
+                    b.Property<string>("Comentario")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("comentario");
+
+                    b.Property<DateTimeOffset>("DataAvaliacao")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("dt_avaliacao")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<int>("MensagemId")
+                        .HasColumnType("integer")
+                        .HasColumnName("mensagem_id");
+
+                    b.Property<bool>("Util")
+                        .HasColumnType("boolean")
+                        .HasColumnName("util");
+
+                    b.HasKey("Id")
+                        .HasName("pk_avaliacao_chatbot");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("MensagemId")
+                        .IsUnique()
+                        .HasDatabaseName("uq_avaliacao_chatbot_mensagem");
+
+                    b.ToTable("AVALIACAO_CHATBOT", (string)null);
+                });
+
             modelBuilder.Entity("RunWay.Api.Models.Bandeira", b =>
                 {
                     b.Property<int>("Id")
@@ -263,6 +307,50 @@ namespace RunWay.Api.Migrations
                         .HasDatabaseName("uq_cliente_email");
 
                     b.ToTable("CLIENTE", (string)null);
+                });
+
+            modelBuilder.Entity("RunWay.Api.Models.ConversaChatbot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cliente_id");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("codigo");
+
+                    b.Property<DateTimeOffset>("DataInicio")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("dt_inicio")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<DateTimeOffset>("DataUltimaInteracao")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("dt_ultima_interacao")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.HasKey("Id")
+                        .HasName("pk_conversa_chatbot");
+
+                    b.HasIndex("Codigo")
+                        .IsUnique()
+                        .HasDatabaseName("uq_conversa_chatbot_codigo");
+
+                    b.HasIndex("ClienteId", "DataUltimaInteracao")
+                        .HasDatabaseName("ix_conversa_chatbot_cliente_dt");
+
+                    b.ToTable("CONVERSA_CHATBOT", (string)null);
                 });
 
             modelBuilder.Entity("RunWay.Api.Models.Cupom", b =>
@@ -617,6 +705,60 @@ namespace RunWay.Api.Migrations
                     b.ToTable("LOG_AUDITORIA", (string)null);
                 });
 
+            modelBuilder.Entity("RunWay.Api.Models.MensagemChatbot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Conteudo")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("conteudo");
+
+                    b.Property<int>("ConversaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("conversa_id");
+
+                    b.Property<DateTimeOffset>("DataEnvio")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("dt_envio")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("ProdutosRecomendadosJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("produtos_recomendados")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
+                    b.Property<string>("Remetente")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("remetente");
+
+                    b.Property<string>("VersaoModelo")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("versao_modelo");
+
+                    b.HasKey("Id")
+                        .HasName("pk_mensagem_chatbot");
+
+                    b.HasIndex("ConversaId", "DataEnvio")
+                        .HasDatabaseName("ix_mensagem_chatbot_conversa_dt");
+
+                    b.ToTable("MENSAGEM_CHATBOT", null, t =>
+                        {
+                            t.HasCheckConstraint("chk_mensagem_chatbot_remetente", "\"remetente\" IN ('USER', 'ASSISTANT')");
+                        });
+                });
+
             modelBuilder.Entity("RunWay.Api.Models.PagamentoPedido", b =>
                 {
                     b.Property<int>("Id")
@@ -809,6 +951,60 @@ namespace RunWay.Api.Migrations
                     b.ToTable("PEDIDO", (string)null);
                 });
 
+            modelBuilder.Entity("RunWay.Api.Models.PreferenciaCliente", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cliente_id");
+
+                    b.Property<DateTimeOffset>("DataAtualizacao")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("dt_atualizacao")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("MarcasPreferidasJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("marcas_preferidas")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
+                    b.Property<int?>("NumeracaoHabitual")
+                        .HasColumnType("integer")
+                        .HasColumnName("numeracao_habitual");
+
+                    b.Property<string>("ObjetivoPrincipal")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("objetivo_principal");
+
+                    b.Property<decimal?>("OrcamentoMaximo")
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("orcamento_maximo");
+
+                    b.Property<string>("TerrenoPreferido")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("terreno_preferido");
+
+                    b.HasKey("Id")
+                        .HasName("pk_preferencia_cliente");
+
+                    b.HasIndex("ClienteId")
+                        .IsUnique()
+                        .HasDatabaseName("uq_preferencia_cliente_cliente");
+
+                    b.ToTable("PREFERENCIA_CLIENTE", (string)null);
+                });
+
             modelBuilder.Entity("RunWay.Api.Models.Produto", b =>
                 {
                     b.Property<int>("Id")
@@ -830,16 +1026,32 @@ namespace RunWay.Api.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("categoria");
 
+                    b.Property<string>("CategoriasSecundariasJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("categorias_secundarias")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
                     b.Property<string>("Codigo")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("codigo");
 
+                    b.Property<string>("Cor")
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("cor");
+
                     b.Property<string>("Descricao")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("descricao");
+
+                    b.Property<decimal?>("DropMm")
+                        .HasColumnType("numeric(4,1)")
+                        .HasColumnName("drop_mm");
 
                     b.Property<string>("ImagemUrl")
                         .IsRequired()
@@ -859,9 +1071,20 @@ namespace RunWay.Api.Migrations
                         .HasColumnType("character varying(150)")
                         .HasColumnName("nome");
 
+                    b.Property<int?>("PesoGramas")
+                        .HasColumnType("integer")
+                        .HasColumnName("peso_gramas");
+
                     b.Property<decimal>("Preco")
                         .HasColumnType("numeric(10,2)")
                         .HasColumnName("preco");
+
+                    b.Property<string>("TecnologiasJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("tecnologias")
+                        .HasDefaultValueSql("'[]'::jsonb");
 
                     b.HasKey("Id")
                         .HasName("pk_produto");
@@ -1054,6 +1277,27 @@ namespace RunWay.Api.Migrations
                     b.ToTable("TROCA", (string)null);
                 });
 
+            modelBuilder.Entity("RunWay.Api.Models.AvaliacaoChatbot", b =>
+                {
+                    b.HasOne("RunWay.Api.Models.Cliente", "Cliente")
+                        .WithMany()
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_avaliacao_chatbot_cliente");
+
+                    b.HasOne("RunWay.Api.Models.MensagemChatbot", "Mensagem")
+                        .WithOne("Avaliacao")
+                        .HasForeignKey("RunWay.Api.Models.AvaliacaoChatbot", "MensagemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_avaliacao_chatbot_mensagem");
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Mensagem");
+                });
+
             modelBuilder.Entity("RunWay.Api.Models.Carrinho", b =>
                 {
                     b.HasOne("RunWay.Api.Models.Cliente", "Cliente")
@@ -1083,6 +1327,18 @@ namespace RunWay.Api.Migrations
                         .HasConstraintName("fk_cartao_cliente");
 
                     b.Navigation("Bandeira");
+
+                    b.Navigation("Cliente");
+                });
+
+            modelBuilder.Entity("RunWay.Api.Models.ConversaChatbot", b =>
+                {
+                    b.HasOne("RunWay.Api.Models.Cliente", "Cliente")
+                        .WithMany("ConversasChatbot")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_conversa_chatbot_cliente");
 
                     b.Navigation("Cliente");
                 });
@@ -1194,6 +1450,18 @@ namespace RunWay.Api.Migrations
                     b.Navigation("Troca");
                 });
 
+            modelBuilder.Entity("RunWay.Api.Models.MensagemChatbot", b =>
+                {
+                    b.HasOne("RunWay.Api.Models.ConversaChatbot", "Conversa")
+                        .WithMany("Mensagens")
+                        .HasForeignKey("ConversaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_mensagem_chatbot_conversa");
+
+                    b.Navigation("Conversa");
+                });
+
             modelBuilder.Entity("RunWay.Api.Models.PagamentoPedido", b =>
                 {
                     b.HasOne("RunWay.Api.Models.Bandeira", "Bandeira")
@@ -1248,6 +1516,18 @@ namespace RunWay.Api.Migrations
                     b.Navigation("Cliente");
 
                     b.Navigation("EnderecoEntrega");
+                });
+
+            modelBuilder.Entity("RunWay.Api.Models.PreferenciaCliente", b =>
+                {
+                    b.HasOne("RunWay.Api.Models.Cliente", "Cliente")
+                        .WithOne("Preferencia")
+                        .HasForeignKey("RunWay.Api.Models.PreferenciaCliente", "ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_preferencia_cliente_cliente");
+
+                    b.Navigation("Cliente");
                 });
 
             modelBuilder.Entity("RunWay.Api.Models.ProdutoVariacao", b =>
@@ -1319,11 +1599,20 @@ namespace RunWay.Api.Migrations
 
                     b.Navigation("Cartoes");
 
+                    b.Navigation("ConversasChatbot");
+
                     b.Navigation("Enderecos");
+
+                    b.Navigation("Preferencia");
 
                     b.Navigation("Telefone");
 
                     b.Navigation("Trocas");
+                });
+
+            modelBuilder.Entity("RunWay.Api.Models.ConversaChatbot", b =>
+                {
+                    b.Navigation("Mensagens");
                 });
 
             modelBuilder.Entity("RunWay.Api.Models.Cupom", b =>
@@ -1336,6 +1625,11 @@ namespace RunWay.Api.Migrations
             modelBuilder.Entity("RunWay.Api.Models.ItemPedido", b =>
                 {
                     b.Navigation("ItensTroca");
+                });
+
+            modelBuilder.Entity("RunWay.Api.Models.MensagemChatbot", b =>
+                {
+                    b.Navigation("Avaliacao");
                 });
 
             modelBuilder.Entity("RunWay.Api.Models.Pedido", b =>

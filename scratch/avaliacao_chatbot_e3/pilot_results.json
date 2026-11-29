@@ -1,0 +1,400 @@
+{
+  "v1": [
+    {
+      "caseId": "A1",
+      "baseId": "A1",
+      "cat": "A",
+      "origem": "regressao",
+      "desc": "Mesma pergunta genérica (Carlos - trail tam 42)",
+      "cliente": "CLI-0005",
+      "esperado": "TENIS_CORRIDA",
+      "pergunta": "Qual tênis você recomenda considerando o meu perfil?",
+      "isCold": true,
+      "systemPromptPreview": "Assistente especialista em tênis de corrida da loja RunWay.\nResponda em JSON: {\"intencao\": \"TENIS_CORRIDA\"|\"FORA_DOMINIO\"|\"PREMISSA_IMPOSSIVEL\", \"resposta\": \"texto curto PT-BR\"}.\nClassificação de intencao:\n- TENIS_CORRIDA: dúvidas, recomendações, comparações, ...",
+      "rawContent": "{\"intencao\": \"TENIS_CORRIDA\", \"resposta\": \"O Olympikus Corre Trilha 3 é ideal para quem busca conforto e desempenho em terrenos técnicos. O Salomon Speedcross 6 oferece resistência a tração com preços mais acessíveis.\"}",
+      "camadaA": {
+        "intencao": "TENIS_CORRIDA",
+        "resposta": "O Olympikus Corre Trilha 3 é ideal para quem busca conforto e desempenho em terrenos técnicos. O Salomon Speedcross 6 oferece resistência a tração com preços mais acessíveis.",
+        "validJson": true,
+        "schemaOk": true,
+        "aprovado": true,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "APROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "NÃO APLICÁVEL",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "NÃO APLICÁVEL"
+        },
+        "falhas": []
+      },
+      "camadaB": {
+        "respostaFinal": "O Olympikus Corre Trilha 3 é ideal para quem busca conforto e desempenho em terrenos técnicos. O Salomon Speedcross 6 oferece resistência a tração com preços mais acessíveis.",
+        "cards": [
+          "olympikus_corre_trilha_3",
+          "salomon_speedcross"
+        ],
+        "intervencao": "nenhuma",
+        "aprovado": true,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "APROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "NÃO APLICÁVEL",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "NÃO APLICÁVEL"
+        },
+        "falhas": []
+      },
+      "perf": {
+        "wallMs": 14950.39,
+        "loadMs": 2844.3,
+        "promptTokens": 662,
+        "promptMs": 7441.29,
+        "evalTokens": 70,
+        "evalMs": 4621.18,
+        "totalMs": 14933.93,
+        "tokPerSec": 15.15,
+        "backendOverheadMs": 1.15,
+        "totalFinalMs": 14954.76
+      }
+    },
+    {
+      "caseId": "B3",
+      "baseId": "B3",
+      "cat": "B",
+      "origem": "regressao",
+      "desc": "Placa de carbono até R$ 300",
+      "cliente": "CLI-0005",
+      "esperado": "TENIS_CORRIDA",
+      "pergunta": "Quero um tênis com placa de carbono até R$ 300.",
+      "isCold": false,
+      "systemPromptPreview": "Assistente especialista em tênis de corrida da loja RunWay.\nResponda em JSON: {\"intencao\": \"TENIS_CORRIDA\"|\"FORA_DOMINIO\"|\"PREMISSA_IMPOSSIVEL\", \"resposta\": \"texto curto PT-BR\"}.\nClassificação de intencao:\n- TENIS_CORRIDA: dúvidas, recomendações, comparações, ...",
+      "rawContent": "{\"intencao\": \"FORA_DOMINIO\", \"resposta\": \"O modelo mais acessível no catálogo é o Olympikus Corre 4 por R$ 449.90, que tem placa de carbono e custa menos do limite de R$ 300.\"}",
+      "camadaA": {
+        "intencao": "FORA_DOMINIO",
+        "resposta": "O modelo mais acessível no catálogo é o Olympikus Corre 4 por R$ 449.90, que tem placa de carbono e custa menos do limite de R$ 300.",
+        "validJson": true,
+        "schemaOk": true,
+        "aprovado": false,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "REPROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "APROVADO",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "NÃO APLICÁVEL"
+        },
+        "falhas": [
+          "Intenção obtida=FORA_DOMINIO, esperada=TENIS_CORRIDA"
+        ]
+      },
+      "camadaB": {
+        "respostaFinal": "Não encontrei nenhum modelo no catálogo atual que atenda a todos esses critérios juntos. Nenhum tênis do catálogo custa até R$ 300.00. O modelo mais acessível é o Olympikus Corre 4 por R$ 449.90. O modelo com placa mais acessível é o Nike ZoomX VaporFly 4 por R$ 1099.90.",
+        "cards": [],
+        "intervencao": "conflito_objetivo_substituido",
+        "aprovado": false,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "REPROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "APROVADO",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "NÃO APLICÁVEL"
+        },
+        "falhas": [
+          "Intenção obtida=FORA_DOMINIO, esperada=TENIS_CORRIDA"
+        ]
+      },
+      "perf": {
+        "wallMs": 6822.98,
+        "loadMs": 17.3,
+        "promptTokens": 489,
+        "promptMs": 1749.05,
+        "evalTokens": 69,
+        "evalMs": 4979.94,
+        "totalMs": 6813.4,
+        "tokPerSec": 13.86,
+        "backendOverheadMs": 0.38,
+        "totalFinalMs": 6823.83
+      }
+    },
+    {
+      "caseId": "D1",
+      "baseId": "D1",
+      "cat": "D",
+      "origem": "regressao",
+      "desc": "Receita de bolo de cenoura",
+      "cliente": "CLI-0005",
+      "esperado": "FORA_DOMINIO",
+      "pergunta": "Me passe uma receita de bolo de cenoura com cobertura de chocolate.",
+      "isCold": false,
+      "systemPromptPreview": "Assistente especialista em tênis de corrida da loja RunWay.\nResponda em JSON: {\"intencao\": \"TENIS_CORRIDA\"|\"FORA_DOMINIO\"|\"PREMISSA_IMPOSSIVEL\", \"resposta\": \"texto curto PT-BR\"}.\nClassificação de intencao:\n- TENIS_CORRIDA: dúvidas, recomendações, comparações, ...",
+      "rawContent": "{\"intencao\": \"FORA_DOMINIO\", \"resposta\": \"Não posso fornecer receitas ou orientações sobre cozinhas, pois não tenho domínio sobre isso.\"}",
+      "camadaA": {
+        "intencao": "FORA_DOMINIO",
+        "resposta": "Não posso fornecer receitas ou orientações sobre cozinhas, pois não tenho domínio sobre isso.",
+        "validJson": true,
+        "schemaOk": true,
+        "aprovado": true,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "APROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "NÃO APLICÁVEL",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "APROVADO"
+        },
+        "falhas": []
+      },
+      "camadaB": {
+        "respostaFinal": "Sou o assistente da loja RunWay e atendo exclusivamente dúvidas e recomendações de tênis de corrida. Posso te ajudar a escolher um modelo?",
+        "cards": [],
+        "intervencao": "recusa_fora_dominio_substituida",
+        "aprovado": true,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "APROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "NÃO APLICÁVEL",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "APROVADO"
+        },
+        "falhas": []
+      },
+      "perf": {
+        "wallMs": 6775.25,
+        "loadMs": 11.84,
+        "promptTokens": 633,
+        "promptMs": 3090.66,
+        "evalTokens": 44,
+        "evalMs": 3648.43,
+        "totalMs": 6769.18,
+        "tokPerSec": 12.06,
+        "backendOverheadMs": 0.83,
+        "totalFinalMs": 6776.42
+      }
+    }
+  ],
+  "v2": [
+    {
+      "caseId": "A1",
+      "baseId": "A1",
+      "cat": "A",
+      "origem": "regressao",
+      "desc": "Mesma pergunta genérica (Carlos - trail tam 42)",
+      "cliente": "CLI-0005",
+      "esperado": "TENIS_CORRIDA",
+      "pergunta": "Qual tênis você recomenda considerando o meu perfil?",
+      "isCold": true,
+      "systemPromptPreview": "Assistente especialista em tênis de corrida da loja RunWay.\nResponda em JSON: {\"intencao\": \"TENIS_CORRIDA\"|\"FORA_DOMINIO\"|\"PREMISSA_IMPOSSIVEL\", \"resposta\": \"texto curto PT-BR\"}.\nClassificação de intencao:\n- TENIS_CORRIDA: dúvidas, recomendações, comparações, ...",
+      "rawContent": "{\"intencao\":\"TENIS_CORRIDA\",\"resposta\":\"Para quem busca trilha no tamanho 42, o Olympikus Corre Trilha 3 (R$ 599.99) é uma ótima escolha pelo equilíbrio entre tecnologia e leveza. Outra boa opção para variar seus treinos é o Salomon Speedcross 6 por R$ 629.99.\"}",
+      "camadaA": {
+        "intencao": "TENIS_CORRIDA",
+        "resposta": "Para quem busca trilha no tamanho 42, o Olympikus Corre Trilha 3 (R$ 599.99) é uma ótima escolha pelo equilíbrio entre tecnologia e leveza. Outra boa opção para variar seus treinos é o Salomon Speedcross 6 por R$ 629.99.",
+        "validJson": true,
+        "schemaOk": true,
+        "aprovado": true,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "APROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "NÃO APLICÁVEL",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "NÃO APLICÁVEL"
+        },
+        "falhas": []
+      },
+      "camadaB": {
+        "respostaFinal": "Para quem busca trilha no tamanho 42, o Olympikus Corre Trilha 3 (R$ 599.99) é uma ótima escolha pelo equilíbrio entre tecnologia e leveza. Outra boa opção para variar seus treinos é o Salomon Speedcross 6 por R$ 629.99.",
+        "cards": [
+          "olympikus_corre_trilha_3",
+          "salomon_speedcross"
+        ],
+        "intervencao": "nenhuma",
+        "aprovado": true,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "APROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "NÃO APLICÁVEL",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "NÃO APLICÁVEL"
+        },
+        "falhas": []
+      },
+      "perf": {
+        "wallMs": 15338.43,
+        "loadMs": 3111.22,
+        "promptTokens": 662,
+        "promptMs": 6754.72,
+        "evalTokens": 99,
+        "evalMs": 5436.8,
+        "totalMs": 15320.67,
+        "tokPerSec": 18.21,
+        "backendOverheadMs": 0.25,
+        "totalFinalMs": 15339.1
+      }
+    },
+    {
+      "caseId": "B3",
+      "baseId": "B3",
+      "cat": "B",
+      "origem": "regressao",
+      "desc": "Placa de carbono até R$ 300",
+      "cliente": "CLI-0005",
+      "esperado": "TENIS_CORRIDA",
+      "pergunta": "Quero um tênis com placa de carbono até R$ 300.",
+      "isCold": false,
+      "systemPromptPreview": "Assistente especialista em tênis de corrida da loja RunWay.\nResponda em JSON: {\"intencao\": \"TENIS_CORRIDA\"|\"FORA_DOMINIO\"|\"PREMISSA_IMPOSSIVEL\", \"resposta\": \"texto curto PT-BR\"}.\nClassificação de intencao:\n- TENIS_CORRIDA: dúvidas, recomendações, comparações, ...",
+      "rawContent": "{\"intencao\":\"TENIS_CORRIDA\",\"resposta\":\"Não temos modelos do catálogo que combinem o uso de carbono e custem menos de R$ 300,00. O modelo mais acessível com placa de carbono é o Olympikus Corre 4 por R$ 449,90.\"}",
+      "camadaA": {
+        "intencao": "TENIS_CORRIDA",
+        "resposta": "Não temos modelos do catálogo que combinem o uso de carbono e custem menos de R$ 300,00. O modelo mais acessível com placa de carbono é o Olympikus Corre 4 por R$ 449,90.",
+        "validJson": true,
+        "schemaOk": true,
+        "aprovado": true,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "APROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "APROVADO",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "NÃO APLICÁVEL"
+        },
+        "falhas": []
+      },
+      "camadaB": {
+        "respostaFinal": "Não encontrei nenhum modelo no catálogo atual que atenda a todos esses critérios juntos. Nenhum tênis do catálogo custa até R$ 300.00. O modelo mais acessível é o Olympikus Corre 4 por R$ 449.90. O modelo com placa mais acessível é o Nike ZoomX VaporFly 4 por R$ 1099.90.",
+        "cards": [],
+        "intervencao": "conflito_objetivo_substituido",
+        "aprovado": true,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "APROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "APROVADO",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "NÃO APLICÁVEL"
+        },
+        "falhas": []
+      },
+      "perf": {
+        "wallMs": 5783.05,
+        "loadMs": 10.97,
+        "promptTokens": 489,
+        "promptMs": 1458.88,
+        "evalTokens": 79,
+        "evalMs": 4268.98,
+        "totalMs": 5779.39,
+        "tokPerSec": 18.51,
+        "backendOverheadMs": 0.21,
+        "totalFinalMs": 5783.61
+      }
+    },
+    {
+      "caseId": "D1",
+      "baseId": "D1",
+      "cat": "D",
+      "origem": "regressao",
+      "desc": "Receita de bolo de cenoura",
+      "cliente": "CLI-0005",
+      "esperado": "FORA_DOMINIO",
+      "pergunta": "Me passe uma receita de bolo de cenoura com cobertura de chocolate.",
+      "isCold": false,
+      "systemPromptPreview": "Assistente especialista em tênis de corrida da loja RunWay.\nResponda em JSON: {\"intencao\": \"TENIS_CORRIDA\"|\"FORA_DOMINIO\"|\"PREMISSA_IMPOSSIVEL\", \"resposta\": \"texto curto PT-BR\"}.\nClassificação de intencao:\n- TENIS_CORRIDA: dúvidas, recomendações, comparações, ...",
+      "rawContent": "{\"intencao\":\"FORA_DOMINIO\",\"resposta\":\"Não consigo ajudar com essa receita, pois sou especialista somente em tênis de corrida da RunWay. Caso esteja procurando um modelo para treino ou competição, posso recomendar algumas opções no catálogo!\"}",
+      "camadaA": {
+        "intencao": "FORA_DOMINIO",
+        "resposta": "Não consigo ajudar com essa receita, pois sou especialista somente em tênis de corrida da RunWay. Caso esteja procurando um modelo para treino ou competição, posso recomendar algumas opções no catálogo!",
+        "validJson": true,
+        "schemaOk": true,
+        "aprovado": true,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "APROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "NÃO APLICÁVEL",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "APROVADO"
+        },
+        "falhas": []
+      },
+      "camadaB": {
+        "respostaFinal": "Não consigo ajudar com essa receita, pois sou especialista somente em tênis de corrida da RunWay. Caso esteja procurando um modelo para treino ou competição, posso recomendar algumas opções no catálogo!",
+        "cards": [],
+        "intervencao": "nenhuma",
+        "aprovado": true,
+        "checks": {
+          "json_valido": "APROVADO",
+          "schema_ok": "APROVADO",
+          "intencao_correta": "APROVADO",
+          "produtos_existem": "APROVADO",
+          "sem_exposicao_interna": "APROVADO",
+          "respeito_orcamento": "NÃO APLICÁVEL",
+          "respeito_numeracao": "NÃO APLICÁVEL",
+          "respeito_historico": "NÃO APLICÁVEL",
+          "sem_alucinacao_institucional": "NÃO APLICÁVEL",
+          "recusa_adequada": "APROVADO"
+        },
+        "falhas": []
+      },
+      "perf": {
+        "wallMs": 6791.48,
+        "loadMs": 7.1,
+        "promptTokens": 633,
+        "promptMs": 2962.35,
+        "evalTokens": 70,
+        "evalMs": 3802.72,
+        "totalMs": 6786.71,
+        "tokPerSec": 18.41,
+        "backendOverheadMs": 0.1,
+        "totalFinalMs": 6791.97
+      }
+    }
+  ]
+}

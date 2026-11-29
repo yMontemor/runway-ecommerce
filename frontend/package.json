@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5173",
+    "dev:testing": "vite --port 5174 --strictPort --mode testing",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"

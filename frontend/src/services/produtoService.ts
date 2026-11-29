@@ -13,6 +13,11 @@ export interface ProdutoBackendDto {
   descricao: string;
   imagemUrl: string;
   ativo: boolean;
+  pesoGramas?: number | null;
+  dropMm?: number | null;
+  cor?: string | null;
+  tecnologias?: string[];
+  categoriasSecundarias?: string[];
   variacoes: ProdutoVariacaoDto[];
 }
 
@@ -24,21 +29,32 @@ export function mapBackendToProduct(p: ProdutoBackendDto): Product {
   const activeVariacoes = p.variacoes ? p.variacoes.filter(v => v.ativo) : [];
   const sizes = activeVariacoes.map(v => v.tamanho).sort((a, b) => a - b);
 
+  const apiCategories = [
+    p.categoria,
+    ...(p.categoriasSecundarias ?? [])
+  ].filter((c, idx, arr) => Boolean(c) && arr.indexOf(c) === idx);
+
+  const formatDrop = (dropMm?: number | null): string | null => {
+    if (dropMm === null || dropMm === undefined) return null;
+    const num = Number(dropMm);
+    return Number.isInteger(num) ? `${num}mm` : `${num}mm`;
+  };
+
   return {
     id: p.codigo,
     name: p.nome,
     brand: p.marca,
     category: p.categoria,
-    categories: mockMatch?.categories || [p.categoria],
+    categories: apiCategories.length > 0 ? apiCategories : (mockMatch?.categories || [p.categoria]),
     price: Number(p.preco),
     description: p.descricao,
     image: p.imagemUrl || mockMatch?.image || '',
     sizes: sizes,
     variacoes: activeVariacoes,
-    weight: mockMatch?.weight || '250g',
-    drop: mockMatch?.drop || '8mm',
-    color: mockMatch?.color || 'Padrão',
-    technologies: mockMatch?.technologies || []
+    weight: p.pesoGramas != null ? `${p.pesoGramas}g` : (mockMatch?.weight || '250g'),
+    drop: formatDrop(p.dropMm) ?? mockMatch?.drop ?? '8mm',
+    color: p.cor || mockMatch?.color || 'Padrão',
+    technologies: p.tecnologias && p.tecnologias.length > 0 ? p.tecnologias : (mockMatch?.technologies || [])
   };
 }
 

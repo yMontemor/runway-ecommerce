@@ -7,7 +7,7 @@
  */
 
 describe('Cartão 09 — Captura de Evidências Reais da Análise Gerencial', () => {
-  const backendBaseUrl = 'http://localhost:5035';
+  const backendBaseUrl = 'http://localhost:5036';
 
   before(() => {
     cy.task('confirmarBancoSeguro').then((res: any) => {

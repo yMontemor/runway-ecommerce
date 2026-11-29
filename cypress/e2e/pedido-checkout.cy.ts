@@ -5,7 +5,7 @@ describe('Suíte E2E: Fluxos de Checkout e Criação de Pedidos (Cenários 1 a 5
   beforeEach(() => {
     // Restaurar estoque original da variação 4 (Corre 4 tam 41) para 20
     cy.task('ajustarEstoqueVariacao', { variacaoId: 4, quantidade: 20 });
-    cy.request({ method: 'DELETE', url: 'http://localhost:5035/api/carrinho/CLI-0005', failOnStatusCode: false });
+    cy.request({ method: 'DELETE', url: 'http://localhost:5036/api/carrinho/CLI-0005', failOnStatusCode: false });
 
     // Intercepts de APIs reais do RunWay
     cy.intercept('GET', '**/api/clientes').as('getClientes');
@@ -28,7 +28,7 @@ describe('Suíte E2E: Fluxos de Checkout e Criação de Pedidos (Cenários 1 a 5
       // Limpar carrinho prévio do cliente (persistido e localStorage)
       cy.request({
         method: 'DELETE',
-        url: `http://localhost:5035/api/carrinho/${clienteCodigo}`,
+        url: `http://localhost:5036/api/carrinho/${clienteCodigo}`,
         failOnStatusCode: false
       });
       cy.window().then((win) => {
@@ -40,7 +40,7 @@ describe('Suíte E2E: Fluxos de Checkout e Criação de Pedidos (Cenários 1 a 5
   afterEach(() => {
     // Restaurar estoque original da variação 4 (Corre 4 tam 41) para 20
     cy.task('ajustarEstoqueVariacao', { variacaoId: 4, quantidade: 20 });
-    cy.request({ method: 'DELETE', url: 'http://localhost:5035/api/carrinho/CLI-0005', failOnStatusCode: false });
+    cy.request({ method: 'DELETE', url: 'http://localhost:5036/api/carrinho/CLI-0005', failOnStatusCode: false });
   });
 
   before(() => {
@@ -467,8 +467,8 @@ describe('Suíte E2E: Fluxos de Checkout e Criação de Pedidos (Cenários 1 a 5
           expect(qtdInicial).to.eq(20);
 
           // Limpar carrinhos de A e B
-          cy.request({ method: 'DELETE', url: `http://localhost:5035/api/carrinho/${clienteA.codigo}`, failOnStatusCode: false });
-          cy.request({ method: 'DELETE', url: `http://localhost:5035/api/carrinho/${clienteB.codigo}`, failOnStatusCode: false });
+          cy.request({ method: 'DELETE', url: `http://localhost:5036/api/carrinho/${clienteA.codigo}`, failOnStatusCode: false });
+          cy.request({ method: 'DELETE', url: `http://localhost:5036/api/carrinho/${clienteB.codigo}`, failOnStatusCode: false });
 
           // 3. Adicionar produto Corre 4 (tam 41) ao carrinho de Ana pela interface
           adicionarProdutoEIrAoCheckout('olympikus_corre_4', 41);
@@ -556,7 +556,7 @@ describe('Suíte E2E: Fluxos de Checkout e Criação de Pedidos (Cenários 1 a 5
             // Limpar carrinho de Carlos ao finalizar o teste
             cy.request({
               method: 'DELETE',
-              url: `http://localhost:5035/api/carrinho/${clienteB.codigo}`,
+              url: `http://localhost:5036/api/carrinho/${clienteB.codigo}`,
               failOnStatusCode: false
             });
           });

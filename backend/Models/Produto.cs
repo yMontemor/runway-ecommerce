@@ -20,5 +20,15 @@ public class Produto
 
     public bool Ativo { get; set; } = true;
 
+    public int? PesoGramas { get; set; }
+
+    public decimal? DropMm { get; set; }
+
+    public string? Cor { get; set; }
+
+    public string TecnologiasJson { get; set; } = "[]";
+
+    public string CategoriasSecundariasJson { get; set; } = "[]";
+
     public ICollection<ProdutoVariacao> Variacoes { get; set; } = new List<ProdutoVariacao>();
 }

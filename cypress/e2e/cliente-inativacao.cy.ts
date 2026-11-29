@@ -83,7 +83,7 @@ describe('Suíte E2E: Inativação de Cliente — RunWay (RF0023 / Integração 
 
     return cy.request({
       method: 'POST',
-      url: 'http://localhost:5035/api/clientes',
+      url: 'http://localhost:5036/api/clientes',
       body: {
         nome,
         email,
@@ -146,7 +146,7 @@ describe('Suíte E2E: Inativação de Cliente — RunWay (RF0023 / Integração 
   function consultarClientePorCodigoApi(codigo: string): Cypress.Chainable<any> {
     return cy.request({
       method: 'GET',
-      url: `http://localhost:5035/api/clientes?codigo=${encodeURIComponent(codigo)}`
+      url: `http://localhost:5036/api/clientes?codigo=${encodeURIComponent(codigo)}`
     }).then(res => {
       expect(res.status).to.eq(200);
       const lista = res.body as any[];
@@ -216,7 +216,7 @@ describe('Suíte E2E: Inativação de Cliente — RunWay (RF0023 / Integração 
       // Inativa o cliente via endpoint real da API
       cy.request({
         method: 'PATCH',
-        url: `http://localhost:5035/api/clientes/${encodeURIComponent(cliente.codigo)}/inativar`
+        url: `http://localhost:5036/api/clientes/${encodeURIComponent(cliente.codigo)}/inativar`
       }).then(inativarRes => {
         expect(inativarRes.status).to.eq(200);
       });
@@ -291,7 +291,7 @@ describe('Suíte E2E: Inativação de Cliente — RunWay (RF0023 / Integração 
       // Inativa o cliente previamente
       cy.request({
         method: 'PATCH',
-        url: `http://localhost:5035/api/clientes/${encodeURIComponent(cliente.codigo)}/inativar`
+        url: `http://localhost:5036/api/clientes/${encodeURIComponent(cliente.codigo)}/inativar`
       }).then(res => expect(res.status).to.eq(200));
 
       cy.intercept('GET', '**/api/clientes*').as('listarClientes');
@@ -384,7 +384,7 @@ describe('Suíte E2E: Inativação de Cliente — RunWay (RF0023 / Integração 
       // Inativa previamente o cliente
       cy.request({
         method: 'PATCH',
-        url: `http://localhost:5035/api/clientes/${encodeURIComponent(cliente.codigo)}/inativar`
+        url: `http://localhost:5036/api/clientes/${encodeURIComponent(cliente.codigo)}/inativar`
       }).then(res => {
         expect(res.status).to.eq(200);
       });
@@ -416,7 +416,7 @@ describe('Suíte E2E: Inativação de Cliente — RunWay (RF0023 / Integração 
       // pertence à evidência complementar de backend/banco referente à RNF0012.
       cy.request({
         method: 'PATCH',
-        url: `http://localhost:5035/api/clientes/${encodeURIComponent(cliente.codigo)}/inativar`
+        url: `http://localhost:5036/api/clientes/${encodeURIComponent(cliente.codigo)}/inativar`
       }).then(resIdempotente => {
         expect(resIdempotente.status).to.eq(200);
         expect(resIdempotente.body?.mensagem).to.contain('já está inativo');
@@ -493,7 +493,7 @@ describe('Suíte E2E: Inativação de Cliente — RunWay (RF0023 / Integração 
       // Inativa o cliente previamente
       cy.request({
         method: 'PATCH',
-        url: `http://localhost:5035/api/clientes/${encodeURIComponent(cliente.codigo)}/inativar`
+        url: `http://localhost:5036/api/clientes/${encodeURIComponent(cliente.codigo)}/inativar`
       }).then(res => expect(res.status).to.eq(200));
 
       // Visita a página inicial e seleciona o cliente inativo
