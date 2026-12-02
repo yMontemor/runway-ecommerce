@@ -552,7 +552,7 @@ describe('Suíte E2E: Gestão Administrativa de Pedidos e Ciclo de Trocas (Cená
 
     // 1. Criar pedido entregue para o cliente
     adicionarProdutoEIrAoCheckout('olympikus_corre_4', 41);
-    concluirCheckoutComUmCartao().then(({ codigoPedido }) => {
+    concluirCheckoutComUmCartao().then(({ codigoPedido, itens }) => {
       avancarPedidoAdminAteEntregue(codigoPedido);
 
       // Registrar estoque após a entrega (já com baixa da venda)
@@ -560,10 +560,12 @@ describe('Suíte E2E: Gestão Administrativa de Pedidos e Ciclo de Trocas (Cená
         // 2. Cliente solicita troca total do pedido ENTREGUE
         cy.visit('/cliente?tab=pedidos');
         cy.get(`[data-cy="order-card-${codigoPedido}"]`).should('be.visible');
-        cy.get(`[data-cy="btn-solicitar-troca-${codigoPedido}"]`).click();
+        cy.get(`[data-cy="btn-solicitar-troca-${codigoPedido}"]`).scrollIntoView().click();
 
+        cy.get('[data-cy="form-solicitar-troca"]').should('be.visible');
+        cy.get(`[data-cy="exchange-item-checkbox-${itens[0].id}"]`).check();
         cy.get('[data-cy="exchange-reason-input"]').type('Numeração ficou apertada após entrega');
-        cy.get('[data-cy="btn-confirm-exchange"]').click();
+        cy.get('[data-cy="btn-confirmar-solicitar-troca"]').click();
 
         cy.wait('@solicitarTroca').then((solicitarInterception) => {
           expect(solicitarInterception.response?.statusCode).to.eq(201);
@@ -614,7 +616,7 @@ describe('Suíte E2E: Gestão Administrativa de Pedidos e Ciclo de Trocas (Cená
           cy.task<any>('obterTrocaPorCodigo', { codigoTroca }).then((trocaDb) => {
             expect(trocaDb.status).to.eq('TROCA RECUSADA');
             expect(trocaDb.cupomCodigo).to.be.null;
-            expect(trocaDb.retornouAoEstoque).to.be.false;
+            expect(trocaDb.retornouAoEstoque).to.be.null;
           });
 
           cy.task<number>('obterEstoqueVariacao', { produtoCodigo: 'olympikus_corre_4', tamanho: 41 }).then((estoquePosRecusa) => {

@@ -1,6 +1,7 @@
 import type { CarrinhoResponseDto, ExpiracaoCarrinhoResponseDto } from '../types';
 
-const API_BASE = 'http://localhost:5035/api/carrinho';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5035';
+const API_BASE = `${API_BASE_URL}/api/carrinho`;
 
 export interface CarrinhoApiResult {
   success: boolean;
