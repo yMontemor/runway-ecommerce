@@ -270,6 +270,46 @@ export default function AdminAnalytics() {
     fetchVendas(startDate, endDate, selectedCats);
   };
 
+  // RF0058: Exportação dos dados da última consulta válida para CSV compatível com Excel (pt-BR)
+  const handleExportCsv = () => {
+    if (!analiseData || isLoading) return;
+
+    const escapeCsvField = (value: string): string => {
+      if (/[;"\r\n]/.test(value)) {
+        return `"${value.replace(/"/g, '""')}"`;
+      }
+      return value;
+    };
+
+    const linhas: string[] = ['Período;Categoria;Valor de Venda (R$)'];
+
+    analiseData.series.forEach((serie) => {
+      serie.dados.forEach((ponto) => {
+        const periodoFormatado = formatMonthLabel(ponto.periodo);
+        const valorPtBr = Number(ponto.valor).toFixed(2).replace('.', ',');
+        linhas.push(
+          `${escapeCsvField(periodoFormatado)};${escapeCsvField(serie.categoria)};${valorPtBr}`
+        );
+      });
+    });
+
+    const csvConteudo = `\uFEFF${linhas.join('\r\n')}`;
+    const blob = new Blob([csvConteudo], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+
+    const inicioNome = (appliedFilters?.startDate || analiseData.periodoInicial).replace(/[^0-9A-Za-z_-]/g, '');
+    const fimNome = (appliedFilters?.endDate || analiseData.periodoFinal).replace(/[^0-9A-Za-z_-]/g, '');
+    const nomeArquivo = `analise-vendas_${inicioNome}_a_${fimNome}.csv`;
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', nomeArquivo);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   // Cálculo da geometria do gráfico SVG baseado nos dados reais retornados
   const periodos = analiseData?.periodos || [];
   const series = analiseData?.series || [];
@@ -437,6 +477,15 @@ export default function AdminAnalytics() {
             data-cy="btn-aplicar-filtros"
           >
             {isLoading ? 'Consultando...' : 'CONSULTAR VENDAS'}
+          </button>
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={!analiseData || isLoading}
+            className="btn-exportar-analise"
+            data-cy="btn-exportar-planilha"
+          >
+            EXPORTAR PLANILHA
           </button>
         </div>
       </form>

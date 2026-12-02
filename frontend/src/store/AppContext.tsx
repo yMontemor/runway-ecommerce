@@ -114,7 +114,7 @@ interface AppContextType {
     itemsToExchange: { productId: string; size: number; quantity: number; itemPedidoId?: number }[],
     reason: string
   ) => Promise<{ success: boolean; error?: string; troca?: Exchange }>;
-  updateExchangeStatus: (exchangeId: string, status: Exchange['status'], returnToStockSimulated?: boolean) => Promise<{ success: boolean; error?: string }>;
+  updateExchangeStatus: (exchangeId: string, status: Exchange['status'], returnToStockSimulated?: boolean, motivoRecusa?: string) => Promise<{ success: boolean; error?: string }>;
   updateOrderStatus: (orderId: string, status: Order['status']) => Promise<{ success: boolean; error?: string }>;
   addCustomerAddress: (customerId: string, address: Omit<Address, 'id'>) => Promise<{ success: boolean; error?: string; address?: Address }>;
   updateCustomerAddress: (customerId: string, address: Address) => Promise<{ success: boolean; error?: string; address?: Address }>;
@@ -1025,7 +1025,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const updateExchangeStatus = async (
     exchangeId: string,
     status: Exchange['status'],
-    returnToStockSimulated: boolean = false
+    returnToStockSimulated: boolean = false,
+    motivoRecusa?: string
   ): Promise<{ success: boolean; error?: string }> => {
     try {
       if (status === 'TROCA ACEITA' || status === 'TROCA AUTORIZADA') {
@@ -1037,7 +1038,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       } else if (status === 'TROCA NEGADA' || status === 'TROCA RECUSADA') {
         const res = await trocaService.autorizar(exchangeId, {
           autorizado: false,
-          motivoRecusa: 'Solicitação de troca recusada pelo administrador.',
+          motivoRecusa: motivoRecusa?.trim() || 'Solicitação de troca recusada pelo administrador.',
           usuarioResponsavel: 'Administrador'
         });
         if (!res.success) return { success: false, error: res.error };

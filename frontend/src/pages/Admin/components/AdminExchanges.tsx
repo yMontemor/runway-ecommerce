@@ -7,19 +7,71 @@ export default function AdminExchanges() {
   const { exchanges, updateExchangeStatus } = useApp();
   const [selectedExchange, setSelectedExchange] = useState<Exchange | null>(null);
   const [isStockModalOpen, setIsStockModalOpen] = useState(false);
+  const [rejectExchangeTarget, setRejectExchangeTarget] = useState<Exchange | null>(null);
+  const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
+  const [rejectReason, setRejectReason] = useState('');
+  const [rejectValidationError, setRejectValidationError] = useState<string | null>(null);
   const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
   const [isModalProcessing, setIsModalProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const handleAcceptExchange = async (id: string) => {
     setActionLoadingId(id);
     setErrorMessage(null);
+    setSuccessMessage(null);
     try {
-      await updateExchangeStatus(id, 'TROCA AUTORIZADA');
+      const res = await updateExchangeStatus(id, 'TROCA AUTORIZADA');
+      if (!res.success) {
+        setErrorMessage(res.error || 'Erro ao autorizar solicitação de troca');
+      } else {
+        setSuccessMessage(`Solicitação de troca ${id} autorizada com sucesso.`);
+      }
     } catch (err: any) {
       setErrorMessage(err.message || 'Erro ao autorizar solicitação de troca');
     } finally {
       setActionLoadingId(null);
+    }
+  };
+
+  const handleRejectClick = (exc: Exchange) => {
+    setRejectExchangeTarget(exc);
+    setRejectReason('');
+    setRejectValidationError(null);
+    setIsRejectModalOpen(true);
+  };
+
+  const handleConfirmReject = async () => {
+    if (!rejectExchangeTarget) return;
+    const motivoLimpo = rejectReason.trim();
+    if (!motivoLimpo) {
+      setRejectValidationError('Informe o motivo da recusa para notificar o cliente.');
+      return;
+    }
+
+    setIsModalProcessing(true);
+    setRejectValidationError(null);
+    setErrorMessage(null);
+    setSuccessMessage(null);
+    try {
+      const res = await updateExchangeStatus(
+        rejectExchangeTarget.id,
+        'TROCA RECUSADA',
+        false,
+        motivoLimpo
+      );
+      if (!res.success) {
+        setErrorMessage(res.error || 'Erro ao recusar solicitação de troca');
+      } else {
+        setSuccessMessage(`Solicitação de troca ${rejectExchangeTarget.id} recusada com sucesso.`);
+        setIsRejectModalOpen(false);
+        setRejectExchangeTarget(null);
+        setRejectReason('');
+      }
+    } catch (err: any) {
+      setErrorMessage(err.message || 'Erro ao recusar solicitação de troca');
+    } finally {
+      setIsModalProcessing(false);
     }
   };
 
@@ -32,10 +84,16 @@ export default function AdminExchanges() {
     if (!selectedExchange) return;
     setIsModalProcessing(true);
     setErrorMessage(null);
+    setSuccessMessage(null);
     try {
-      await updateExchangeStatus(selectedExchange.id, 'TROCADO', returnToStock);
-      setIsStockModalOpen(false);
-      setSelectedExchange(null);
+      const res = await updateExchangeStatus(selectedExchange.id, 'TROCADO', returnToStock);
+      if (!res.success) {
+        setErrorMessage(res.error || 'Erro ao confirmar recebimento e gerar cupom');
+      } else {
+        setSuccessMessage(`Recebimento da troca ${selectedExchange.id} confirmado com sucesso.`);
+        setIsStockModalOpen(false);
+        setSelectedExchange(null);
+      }
     } catch (err: any) {
       setErrorMessage(err.message || 'Erro ao confirmar recebimento e gerar cupom');
     } finally {
@@ -48,6 +106,33 @@ export default function AdminExchanges() {
       <div className="admin-header-row">
         <h3 className="admin-tab-title">Solicitações de Trocas</h3>
       </div>
+
+      {successMessage && (
+        <div
+          className="admin-success-banner"
+          data-cy="admin-exchange-success"
+          style={{
+            backgroundColor: 'rgba(67, 185, 86, 0.15)',
+            border: '1px solid #43b956',
+            color: '#6ee787',
+            padding: '0.75rem 1rem',
+            borderRadius: '6px',
+            marginBottom: '1rem',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center'
+          }}
+        >
+          <span>{successMessage}</span>
+          <button
+            type="button"
+            onClick={() => setSuccessMessage(null)}
+            style={{ background: 'none', border: 'none', color: '#6ee787', cursor: 'pointer', fontWeight: 'bold' }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {errorMessage && (
         <div 
@@ -127,15 +212,26 @@ export default function AdminExchanges() {
                 <td>
                   <div className="admin-exchange-actions">
                     {(exc.status === 'EM TROCA' || exc.status === 'TROCA SOLICITADA') && (
-                      <button
-                        onClick={() => handleAcceptExchange(exc.id)}
-                        className="btn btn-primary btn-small btn-status-delivered"
-                        type="button"
-                        disabled={actionLoadingId === exc.id}
-                        data-cy={`btn-aceitar-troca-${exc.id}`}
-                      >
-                        {actionLoadingId === exc.id ? 'PROCESSANDO...' : 'ACEITAR'}
-                      </button>
+                      <>
+                        <button
+                          onClick={() => handleAcceptExchange(exc.id)}
+                          className="btn btn-primary btn-small btn-status-delivered"
+                          type="button"
+                          disabled={actionLoadingId === exc.id}
+                          data-cy={`btn-aceitar-troca-${exc.id}`}
+                        >
+                          {actionLoadingId === exc.id ? 'PROCESSANDO...' : 'ACEITAR'}
+                        </button>
+                        <button
+                          onClick={() => handleRejectClick(exc)}
+                          className="btn btn-primary btn-small btn-status-rejected"
+                          type="button"
+                          disabled={actionLoadingId === exc.id}
+                          data-cy={`btn-recusar-troca-${exc.id}`}
+                        >
+                          RECUSAR
+                        </button>
+                      </>
                     )}
                     {(exc.status === 'TROCA AUTORIZADA' || exc.status === 'TROCA ACEITA' || exc.status === 'ITEM ENVIADO' || exc.status === 'ITEM RECEBIDO') && (
                       <button
@@ -200,6 +296,77 @@ export default function AdminExchanges() {
               data-cy="btn-sim-retornar-estoque"
             >
               {isModalProcessing ? 'PROCESSANDO...' : 'SIM, RETORNAR AO ESTOQUE'}
+            </button>
+          </div>
+        </div>
+      </Modal>
+
+      {/* Modal Confirmar Recusa da Solicitação de Troca */}
+      <Modal
+        isOpen={isRejectModalOpen}
+        onClose={() => !isModalProcessing && setIsRejectModalOpen(false)}
+        title="Recusar Solicitação de Troca"
+      >
+        <div className="inactive-confirm-modal">
+          <p className="modal-description-txt">
+            Informe o motivo da recusa da solicitação <strong>{rejectExchangeTarget?.id}</strong>. Essa justificativa será registrada e exibida ao cliente.
+          </p>
+          <div style={{ marginTop: '1rem' }}>
+            <label
+              htmlFor="motivo-recusa-troca"
+              style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.4rem', color: '#ccc' }}
+            >
+              Motivo da recusa *
+            </label>
+            <textarea
+              id="motivo-recusa-troca"
+              rows={3}
+              value={rejectReason}
+              onChange={(e) => {
+                setRejectReason(e.target.value);
+                if (rejectValidationError) setRejectValidationError(null);
+              }}
+              placeholder="Ex.: Produto apresenta sinais de uso indevido ou fora do prazo de troca."
+              disabled={isModalProcessing}
+              data-cy="input-motivo-recusa-troca"
+              style={{
+                width: '100%',
+                padding: '0.65rem 0.75rem',
+                borderRadius: '6px',
+                border: '1px solid #333',
+                backgroundColor: '#121212',
+                color: '#fff',
+                fontSize: '0.88rem',
+                resize: 'vertical'
+              }}
+            />
+            {rejectValidationError && (
+              <p
+                data-cy="erro-motivo-recusa-troca"
+                style={{ color: 'var(--color-danger)', fontSize: '0.8rem', marginTop: '0.4rem', marginBottom: 0 }}
+              >
+                {rejectValidationError}
+              </p>
+            )}
+          </div>
+          <div className="modal-actions" style={{ border: 'none', padding: '0', marginTop: '1.25rem' }}>
+            <button
+              onClick={() => setIsRejectModalOpen(false)}
+              className="btn btn-secondary"
+              type="button"
+              disabled={isModalProcessing}
+              data-cy="btn-cancelar-recusa-troca"
+            >
+              CANCELAR
+            </button>
+            <button
+              onClick={handleConfirmReject}
+              className="btn btn-primary btn-status-rejected"
+              type="button"
+              disabled={isModalProcessing}
+              data-cy="btn-confirmar-recusa-troca"
+            >
+              {isModalProcessing ? 'PROCESSANDO...' : 'CONFIRMAR RECUSA'}
             </button>
           </div>
         </div>

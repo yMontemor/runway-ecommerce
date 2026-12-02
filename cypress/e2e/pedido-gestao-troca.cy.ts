@@ -543,4 +543,92 @@ describe('Suíte E2E: Gestão Administrativa de Pedidos e Ciclo de Trocas (Cená
       });
     });
   });
+
+  // =========================================================================
+  // CENÁRIO 12: Recusa administrativa de troca com motivo e notificação
+  // =========================================================================
+  it('Cenário 12: Recusa administrativa de troca com motivo, persistência em TROCA RECUSADA, notificação ao cliente e ausência de cupom/reentrada', () => {
+    const motivoRecusa = 'Produto com sinais de uso incompatíveis com a política de troca.';
+
+    // 1. Criar pedido entregue para o cliente
+    adicionarProdutoEIrAoCheckout('olympikus_corre_4', 41);
+    concluirCheckoutComUmCartao().then(({ codigoPedido }) => {
+      avancarPedidoAdminAteEntregue(codigoPedido);
+
+      // Registrar estoque após a entrega (já com baixa da venda)
+      cy.task<number>('obterEstoqueVariacao', { produtoCodigo: 'olympikus_corre_4', tamanho: 41 }).then((estoquePosVenda) => {
+        // 2. Cliente solicita troca total do pedido ENTREGUE
+        cy.visit('/cliente?tab=pedidos');
+        cy.get(`[data-cy="order-card-${codigoPedido}"]`).should('be.visible');
+        cy.get(`[data-cy="btn-solicitar-troca-${codigoPedido}"]`).click();
+
+        cy.get('[data-cy="exchange-reason-input"]').type('Numeração ficou apertada após entrega');
+        cy.get('[data-cy="btn-confirm-exchange"]').click();
+
+        cy.wait('@solicitarTroca').then((solicitarInterception) => {
+          expect(solicitarInterception.response?.statusCode).to.eq(201);
+          const codigoTroca = solicitarInterception.response?.body.codigo;
+
+          // 3. Administrador acessa Trocas e visualiza ACEITAR e RECUSAR
+          cy.acessarPainelAdmin();
+          cy.get('[data-cy="admin-trocas"]').click();
+          cy.get(`[data-cy="exchange-code-${codigoTroca}"]`).scrollIntoView().should('be.visible');
+          cy.get(`[data-cy="btn-aceitar-troca-${codigoTroca}"]`).should('be.visible');
+          cy.get(`[data-cy="btn-recusar-troca-${codigoTroca}"]`).should('be.visible');
+
+          // 3a. Cancelar operação antes de confirmar mantém EM TROCA
+          cy.get(`[data-cy="btn-recusar-troca-${codigoTroca}"]`).click();
+          cy.get('[data-cy="input-motivo-recusa-troca"]').should('be.visible');
+          cy.get('[data-cy="btn-cancelar-recusa-troca"]').click();
+          cy.get('[data-cy="input-motivo-recusa-troca"]').should('not.exist');
+          cy.get(`[data-cy="exchange-status-${codigoTroca}"]`).should('contain.text', 'EM TROCA');
+
+          // 3b. Validação de motivo obrigatório na interface
+          cy.get(`[data-cy="btn-recusar-troca-${codigoTroca}"]`).click();
+          cy.get('[data-cy="btn-confirmar-recusa-troca"]').click();
+          cy.get('[data-cy="erro-motivo-recusa-troca"]').should('be.visible');
+
+          // 3c. Confirmar recusa informando o motivo
+          cy.get('[data-cy="input-motivo-recusa-troca"]').type(motivoRecusa);
+          cy.get('[data-cy="btn-confirmar-recusa-troca"]').click();
+
+          cy.wait('@autorizarTroca').then((authInterception) => {
+            expect(authInterception.request.body.autorizado).to.eq(false);
+            expect(authInterception.request.body.motivoRecusa).to.eq(motivoRecusa);
+            expect(authInterception.response?.statusCode).to.eq(200);
+            expect(authInterception.response?.body.status).to.eq('TROCA RECUSADA');
+          });
+
+          cy.get('[data-cy="admin-exchange-success"]').should('be.visible');
+          cy.get(`[data-cy="exchange-status-${codigoTroca}"]`).should('contain.text', 'TROCA RECUSADA');
+          cy.get(`[data-cy="exchange-recusada-${codigoTroca}"]`).should('contain.text', 'Troca recusada');
+          cy.get(`[data-cy="btn-aceitar-troca-${codigoTroca}"]`).should('not.exist');
+          cy.get(`[data-cy="btn-recusar-troca-${codigoTroca}"]`).should('not.exist');
+
+          // 4. Persistência após recarregar a página
+          cy.reload();
+          cy.get('[data-cy="admin-trocas"]').click();
+          cy.get(`[data-cy="exchange-status-${codigoTroca}"]`).should('contain.text', 'TROCA RECUSADA');
+
+          // 5. Conferir no PostgreSQL: sem cupom gerado, sem reentrada de estoque e pedido restaurado para ENTREGUE
+          cy.task<any>('obterTrocaPorCodigo', { codigoTroca }).then((trocaDb) => {
+            expect(trocaDb.status).to.eq('TROCA RECUSADA');
+            expect(trocaDb.cupomCodigo).to.be.null;
+            expect(trocaDb.retornouAoEstoque).to.be.false;
+          });
+
+          cy.task<number>('obterEstoqueVariacao', { produtoCodigo: 'olympikus_corre_4', tamanho: 41 }).then((estoquePosRecusa) => {
+            expect(estoquePosRecusa).to.eq(estoquePosVenda);
+          });
+
+          // 6. Cliente visualiza decisão e motivo da recusa na Área do Cliente
+          cy.visit('/cliente?tab=pedidos');
+          cy.get(`[data-cy="order-card-${codigoPedido}"]`).should('be.visible');
+          cy.get(`[data-cy="order-card-${codigoPedido}"]`).should('contain.text', 'ENTREGUE');
+          cy.get(`[data-cy="order-card-${codigoPedido}"]`).should('contain.text', 'TROCA RECUSADA');
+          cy.get(`[data-cy="order-card-${codigoPedido}"]`).should('contain.text', motivoRecusa);
+        });
+      });
+    });
+  });
 });

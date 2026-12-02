@@ -588,4 +588,60 @@ describe('Cartão 07 — Testes Funcionais da Análise Gerencial (Cenários 1 a 
       cy.get('[data-cy="rotulo-ponto-TREINO DIÁRIO"]').should('be.visible');
     });
   });
+
+  // =========================================================================================
+  // CT029 (RF0058): Exportação dos dados da análise gerencial para planilha CSV
+  // =========================================================================================
+  it('CT029 (RF0058) — Deve exportar em CSV (UTF-8 BOM, ponto e vírgula, pt-BR) exatamente os dados da última consulta aplicada, preservando meses zerados', () => {
+    desbloquearModoAdmin();
+
+    // Aguardar consulta inicial ser concluída e habilitar o botão de exportação
+    cy.get('[data-cy="painel-grafico-analise"]').should('be.visible');
+    cy.get('[data-cy="btn-exportar-planilha"]').should('be.visible').and('not.be.disabled');
+
+    // Aplicar filtro canônico (01/11/2025 a 31/03/2026) com TREINO DIÁRIO e COMPETIÇÃO (possui meses zerados em Fev/26 e Mar/26)
+    cy.get('[data-cy="input-data-inicio"]').clear().type('2025-11-01');
+    cy.get('[data-cy="input-data-fim"]').clear().type('2026-03-31');
+    cy.get('[data-cy="btn-limpar-categorias"]').click();
+    cy.get('[data-cy="toggle-cat-treino_diario"]').click();
+    cy.get('[data-cy="toggle-cat-competicao"]').click();
+
+    cy.intercept('GET', '**/api/analise/vendas*dataInicio=2025-11-01*dataFim=2026-03-31*').as('consultaExportacao');
+    cy.get('[data-cy="btn-aplicar-filtros"]').click();
+    cy.wait('@consultaExportacao').its('response.statusCode').should('eq', 200);
+
+    // Alterar inputs sem clicar em CONSULTAR VENDAS — exportação deve ignorar filtros não consultados
+    cy.get('[data-cy="input-data-inicio"]').clear().type('2026-01-01');
+    cy.get('[data-cy="toggle-cat-trail"]').click();
+
+    // Disparar exportação CSV
+    cy.get('[data-cy="btn-exportar-planilha"]').should('not.be.disabled').click();
+
+    const caminhoCsv = 'cypress/downloads/analise-vendas_2025-11-01_a_2026-03-31.csv';
+    cy.readFile(caminhoCsv, 'utf8', { timeout: 10000 }).then((conteudo) => {
+      // 1. UTF-8 com BOM
+      expect(conteudo.charCodeAt(0)).to.eq(0xfeff);
+
+      const linhas = conteudo.replace(/^\uFEFF/, '').split(/\r?\n/).filter((l: string) => l.trim().length > 0);
+      // Cabeçalho + 2 categorias * 5 meses = 11 linhas
+      expect(linhas[0]).to.eq('Período;Categoria;Valor de Venda (R$)');
+      expect(linhas).to.have.length(11);
+
+      // 2. Separador ponto e vírgula, formato pt-BR e meses zerados preservados
+      expect(linhas).to.include('Nov/25;TREINO DIÁRIO;449,90');
+      expect(linhas).to.include('Dez/25;TREINO DIÁRIO;899,80');
+      expect(linhas).to.include('Jan/26;TREINO DIÁRIO;550,99');
+      expect(linhas).to.include('Fev/26;TREINO DIÁRIO;449,90');
+      expect(linhas).to.include('Mar/26;TREINO DIÁRIO;0,00');
+
+      expect(linhas).to.include('Nov/25;COMPETIÇÃO;1099,90');
+      expect(linhas).to.include('Dez/25;COMPETIÇÃO;1099,90');
+      expect(linhas).to.include('Jan/26;COMPETIÇÃO;2199,80');
+      expect(linhas).to.include('Fev/26;COMPETIÇÃO;0,00');
+      expect(linhas).to.include('Mar/26;COMPETIÇÃO;1099,90');
+
+      // 3. Categoria TRAIL marcada após a consulta não deve aparecer no CSV
+      expect(conteudo).to.not.include('TRAIL');
+    });
+  });
 });
