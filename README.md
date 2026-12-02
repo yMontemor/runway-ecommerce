@@ -152,9 +152,11 @@ FROM "CLIENTE" WHERE codigo = 'CLI-0006';
 O chatbot utiliza o **Ollama** executando localmente o modelo personalizado **`runway-qwen3-v2`** (fine-tuning QLoRA 4-bit sobre `Qwen/Qwen3-1.7B`, quantização `Q4_K_M`, ~1,11 GB). O arquivo `.gguf` não é versionado no Git devido ao limite de tamanho do GitHub (`.gitignore` ignora `*.gguf`).
 
 1. Instale o Ollama: [https://ollama.com](https://ollama.com)
-2. Baixe o arquivo `Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf` (disponibilizado via GitHub Releases / armazenamento compartilhado no arquivo de links da entrega) e salve-o em `scripts/ollama/Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf`.
+2. Baixe o arquivo `Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf` disponibilizado oficialmente na **Release v1.0.0** do repositório e salve-o em `scripts/ollama/Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf`:
+   - **Release oficial (`v1.0.0`):** https://github.com/yMontemor/runway-ecommerce/releases/tag/v1.0.0
+   - **Download direto do modelo (`.gguf`):** https://github.com/yMontemor/runway-ecommerce/releases/download/v1.0.0/Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf
    - **SHA-256 esperado:** `B541BEE9839C52F64695C9461E8849C8E18B4935345D198AB77012713EC1E568`
-   - Conferência no PowerShell: `Get-FileHash scripts/ollama/Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf -Algorithm SHA256`
+   - Conferência de integridade no PowerShell: `Get-FileHash scripts/ollama/Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf -Algorithm SHA256`
 3. Importe o modelo no Ollama utilizando o `Modelfile.v2` versionado no repositório:
    ```powershell
    cd scripts/ollama
@@ -165,6 +167,11 @@ O chatbot utiliza o **Ollama** executando localmente o modelo personalizado **`r
    ollama list
    ```
 5. O backend já aponta para `http://localhost:11434` e modelo `runway-qwen3-v2` em [backend/appsettings.json](backend/appsettings.json).
+
+### Licença e Avisos de Redistribuição do Modelo (Apache 2.0)
+- **Modelo-base:** `Qwen/Qwen3-1.7B`, originalmente distribuído sob a **Licença Apache 2.0** ([https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0)).
+- **Modificações realizadas:** ajuste fino supervisado (SFT com QLoRA 4-bit) para recomendação de tênis de corrida do catálogo RunWay e conversão/quantização para o formato GGUF (`Q4_K_M`).
+- **Redistribuição:** o arquivo `Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf` publicado na Release `v1.0.0` mantém a aplicabilidade da licença **Apache 2.0** original, preservando os avisos de atribuição ao projeto `Qwen/Qwen3-1.7B`, o registro das modificações aplicadas e a cláusula de distribuição *"AS IS"* (sem garantias).
 
 **Hardware e limitações conhecidas:** Testado 100% em CPU (`Intel Core i5-1235U`, `num_thread=6`), com latência média entre ~7s e ~16s por resposta (máximo observado ~25,8s). Como modelo compacto `1.7B Q4_K_M`, possui limitações conhecidas de generalização em perguntas livres muito distantes do treinamento, mitigadas por validações determinísticas contra o catálogo em `ChatbotService.cs`.
 
