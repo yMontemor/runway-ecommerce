@@ -10,7 +10,7 @@ O **RunWay** é uma aplicação web de comércio eletrônico especializada exclu
 - **Carrinho e Reserva Temporária:** adição, edição e remoção de itens com bloqueio temporário de estoque (20 minutos, com aviso 5 minutos antes da expiração).
 - **Checkout e Pagamentos:** cálculo de frete por UF e quantidade, aplicação de cupons promocionais e cupons de troca, pagamento combinado com múltiplos cartões (mínimo R$ 10,00 por cartão, exceto residual pós-cupom) e criação de pedido com status inicial `EM PROCESSAMENTO`.
 - **Gestão Administrativa de Pedidos e Trocas:** aprovação/reprovação de pagamento com baixa definitiva de estoque, despacho (`EM TRANSPORTE`), entrega (`ENTREGUE`), solicitação de troca parcial/total pelo cliente, aprovação ou recusa administrativa com motivo, confirmação de recebimento com opção de reentrada em estoque e geração automática de cupom de troca.
-- **Análise Gerencial de Vendas:** gráfico de linhas por período (1 a 24 meses) e categoria, considerando pedidos `ENTREGUE` (`RN0074`), com tooltip interativo e exportação para planilha CSV compatível com Excel (`RF0058`).
+- **Análise Gerencial de Vendas:** gráfico de linhas por período (1 a 24 meses) e categoria, considerando exclusivamente pedidos com status `ENTREGUE` (adaptação da `RN0074` adotada na Entrega 6; na redação original do DRS, a regra previa também `APROVADA` e `EM TRANSPORTE`), com tooltip interativo e exportação para planilha CSV compatível com Excel (`RF0058`).
 - **Chatbot com IA Generativa:** assistente integrado a modelo LLM local para recomendação personalizada de tênis do catálogo, utilizando preferências, histórico de compras e avaliação útil/não útil.
 
 ---
@@ -65,10 +65,10 @@ runway-ecommerce/
 
 Versões verificadas no ambiente de desenvolvimento (mínimos recomendados entre parênteses):
 
-- **.NET SDK:** `10.0.400` (`.NET 10.0+`)
-- **Node.js:** `v24.19.0` (`20.x+`) e **npm** `11.17.0` (`10.x+`)
-- **PostgreSQL:** `16` (`14+`) em execução na porta `5432`
-- **Ollama:** `0.40.16` (`0.6+`) para execução local do modelo de IA do chatbot
+- **.NET SDK:** `10.0.400` (mínimo recomendado: `.NET 10.0+`, exigido pelo `net10.0`)
+- **Node.js:** `v24.19.0` (mínimo recomendado para Vite 8: `20.19+` ou `22.12+`) e **npm** `11.17.0` (`10.x+`)
+- **PostgreSQL:** `16` (mínimo recomendado: `14+`) em execução na porta `5432`
+- **Ollama:** `0.40.16` (mínimo recomendado: `0.6+`) para execução local do modelo de IA do chatbot
 
 ---
 
@@ -78,7 +78,7 @@ Execute os comandos abaixo na ordem indicada:
 
 ```powershell
 # 1. Clonar o repositório e acessar a pasta do projeto
-git clone <URL_DO_REPOSITORIO>
+git clone https://github.com/yMontemor/runway-ecommerce.git
 cd runway-ecommerce
 
 # 2. Instalar dependências da raiz (Cypress e driver pg para scripts)
@@ -134,14 +134,14 @@ dotnet ef database update --project backend
 - **Catálogo e Domínio (via `create.sql`):** 5 bandeiras de cartão, 20 tênis de corrida, 145 variações de tamanho e estoque inicial (6 a 22 unidades por variação — suficiente para o cenário de 5 produtos com quantidades 4, 2, 1, 1 e 1).
 - **Clientes (`CLI-0001` a `CLI-0005`):** 5 clientes fictícios com telefones, endereços e 7 cartões (sendo `CLI-0001` com 3 cartões cadastrados).
 - **Cupons:** 3 promocionais (`RUNWAY10`, `BEMVINDO20`, `MARATONA100`) e 3 de troca (`TROCA-CLI0001-DEMO`, `TROCA-CLI0002-DEMO`, `TROCA-CLI0003-01`).
-- **Vendas Históricas (`10/11/2025` a `15/03/2026`):** 12 pedidos (`PED-ANL-0001` a `PED-ANL-0012`) distribuídos nas 5 categorias, preservando a `RN0074` (apenas pedidos `ENTREGUE` são contabilizados no gráfico; `PED-ANL-0007` e `PED-ANL-0008` permanecem em `APROVADA` e `EM TRANSPORTE` para validação de exclusão e despacho).
+- **Vendas Históricas (`10/11/2025` a `15/03/2026`):** 12 pedidos (`PED-ANL-0001` a `PED-ANL-0012`) distribuídos nas 5 categorias, considerando exclusivamente pedidos `ENTREGUE` no gráfico (adaptação da `RN0074` adotada na Entrega 6; na redação original do DRS, a regra previa também `APROVADA` e `EM TRANSPORTE`). Os pedidos `PED-ANL-0007` (`APROVADA`) e `PED-ANL-0008` (`EM TRANSPORTE`) permanecem fora do total do gráfico para validação de exclusão e despacho.
 - **Pedidos Operacionais e Trocas:** 5 pedidos (`RW-2026-0001` a `RW-2026-0005`) e 3 trocas (`TRC-2026-0001` `TROCADO`, `TRC-2026-0002` `EM TROCA` e `TRC-2026-0003` `TROCA RECUSADA`).
 
 ### Disponibilização de Cupom de Troca para Cliente Recém-Cadastrado (Roteiro da Entrega Final)
 No roteiro da apresentação, um cliente novo é cadastrado pela interface e utiliza 1 cupom de troca na primeira compra. Após cadastrar o cliente na tela (ex.: código gerado `CLI-0006`), execute no PostgreSQL:
 ```sql
 INSERT INTO "CUPOM" (codigo, tipo, valor, cliente_id)
-SELECT 'TROCA-DEMO-NOVOCLIENTE', 150.00, id
+SELECT 'TROCA-DEMO-NOVOCLIENTE', 'TROCA', 150.00, id
 FROM "CLIENTE" WHERE codigo = 'CLI-0006';
 ```
 
@@ -157,10 +157,11 @@ O chatbot utiliza o **Ollama** executando localmente o modelo personalizado **`r
    - **Download direto do modelo (`.gguf`):** https://github.com/yMontemor/runway-ecommerce/releases/download/v1.0.0/Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf
    - **SHA-256 esperado:** `B541BEE9839C52F64695C9461E8849C8E18B4935345D198AB77012713EC1E568`
    - Conferência de integridade no PowerShell: `Get-FileHash scripts/ollama/Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf -Algorithm SHA256`
-3. Importe o modelo no Ollama utilizando o `Modelfile.v2` versionado no repositório:
+3. Importe o modelo no Ollama utilizando o `Modelfile.v2` versionado no repositório e retorne à raiz do projeto:
    ```powershell
    cd scripts/ollama
    ollama create runway-qwen3-v2 -f Modelfile.v2
+   cd ../..
    ```
 4. Verifique se o modelo está disponível:
    ```powershell
@@ -169,9 +170,9 @@ O chatbot utiliza o **Ollama** executando localmente o modelo personalizado **`r
 5. O backend já aponta para `http://localhost:11434` e modelo `runway-qwen3-v2` em [backend/appsettings.json](backend/appsettings.json).
 
 ### Licença e Avisos de Redistribuição do Modelo (Apache 2.0)
-- **Modelo-base:** `Qwen/Qwen3-1.7B`, originalmente distribuído sob a **Licença Apache 2.0** ([https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0)).
+- **Modelo-base:** `Qwen/Qwen3-1.7B`, originalmente distribuído sob a **Licença Apache 2.0** ([scripts/ollama/LICENSE](scripts/ollama/LICENSE) / [https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0)).
 - **Modificações realizadas:** ajuste fino supervisado (SFT com QLoRA 4-bit) para recomendação de tênis de corrida do catálogo RunWay e conversão/quantização para o formato GGUF (`Q4_K_M`).
-- **Redistribuição:** o arquivo `Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf` publicado na Release `v1.0.0` mantém a aplicabilidade da licença **Apache 2.0** original, preservando os avisos de atribuição ao projeto `Qwen/Qwen3-1.7B`, o registro das modificações aplicadas e a cláusula de distribuição *"AS IS"* (sem garantias).
+- **Redistribuição:** o arquivo `Qwen3-1.7B-RunWay-V2.Q4_K_M.gguf` publicado na Release `v1.0.0` mantém a aplicabilidade da licença **Apache 2.0** original (cópia integral em [scripts/ollama/LICENSE](scripts/ollama/LICENSE)), preservando os avisos de atribuição ao projeto `Qwen/Qwen3-1.7B`, o registro das modificações aplicadas e a cláusula de distribuição *"AS IS"* (sem garantias).
 
 **Hardware e limitações conhecidas:** Testado 100% em CPU (`Intel Core i5-1235U`, `num_thread=6`), com latência média entre ~7s e ~16s por resposta (máximo observado ~25,8s). Como modelo compacto `1.7B Q4_K_M`, possui limitações conhecidas de generalização em perguntas livres muito distantes do treinamento, mitigadas por validações determinísticas contra o catálogo em `ChatbotService.cs`.
 
@@ -206,13 +207,33 @@ Por orientação da disciplina, **não há tela de login/autenticação convenci
 
 Os testes automatizados utilizam **Cypress** sobre um banco isolado **`runway_test`** (porta backend `5036`, frontend `5174`), protegido por travas explícitas em `Program.cs` e `cypress.config.ts` para nunca contaminar o banco principal `runway`.
 
-1. Crie e prepare o banco `runway_test` (`CREATE DATABASE runway_test;`) e aplique as migrations/seeds de teste (`dotnet ef database update --project backend -- --environment Testing`, `scripts/seed-runway-test.js` e `scripts/seed-massa-analise.js --target=runway_test`).
-2. Suba os servidores de teste em terminais separados:
+1. **Configure os arquivos de ambiente de teste:**
+   - Crie `frontend/.env.testing` com `VITE_API_URL=http://localhost:5036`.
+   - Consulte [.env.testing.example](.env.testing.example) para as variáveis de terminal (`PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE=runway_test`, `CYPRESS_BASE_URL`, `CYPRESS_API_URL`).
+2. **Crie o banco isolado `runway_test` e aplique as migrations:**
+   ```sql
+   CREATE DATABASE runway_test;
+   ```
    ```powershell
+   $env:PGPASSWORD = "SUA_SENHA"
+   dotnet ef database update --project backend -- --environment Testing
+   ```
+3. **Suba o backend de testes (porta `5036`) e popule as massas de teste:**
+   ```powershell
+   # Terminal 1 (manter aberto)
    npm run test:backend
+   ```
+   ```powershell
+   # Terminal 2 (na raiz do projeto, com o backend 5036 ativo)
+   node scripts/seed-runway-test.js http://localhost:5036
+   node scripts/seed-massa-analise.js --target=runway_test
+   ```
+4. **Suba o frontend de testes (porta `5174`):**
+   ```powershell
+   # Terminal 2 (manter aberto)
    npm run test:frontend
    ```
-3. Execute os testes Cypress:
+5. **Execute os testes Cypress (em um novo terminal na raiz do projeto):**
    ```powershell
    # Abrir interface interativa do Cypress
    npm run cy:open
@@ -229,6 +250,8 @@ Os testes automatizados utilizam **Cypress** sobre um banco isolado **`runway_te
 ## 10. Deploy (Procedimento Proposto para Publicação)
 
 > **Status:** O projeto está configurado e validado localmente; **ainda não foi publicado em ambiente de nuvem**. As instruções abaixo descrevem o procedimento técnico recomendado para publicação:
+>
+> **Alerta de Segurança (Controle de Acesso Demonstrativo):** Por dispensa acadêmica da disciplina, a aplicação **não possui autenticação nem autorização convencionais no backend** (a alternância entre Cliente e Administrador é demonstrativa na interface). **Não exponha esta aplicação publicamente na internet** sem implementar autenticação, autorização por perfil (RBAC) e proteção adequada nos endpoints administrativos.
 
 1. **Banco de Dados (PostgreSQL gerenciado ou VPS):** criar o banco, executar `database/create.sql` e `database/seed.sql` e restringir acesso por usuário/senha forte e SSL.
 2. **Backend (ASP.NET Core):**
