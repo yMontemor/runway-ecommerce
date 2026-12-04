@@ -65,9 +65,14 @@ runway-ecommerce/
 
 Versões verificadas no ambiente de desenvolvimento (mínimos recomendados entre parênteses):
 
+- **Git:** cliente Git para clonar o repositório
 - **.NET SDK:** `10.0.400` (mínimo recomendado: `.NET 10.0+`, exigido pelo `net10.0`)
+- **Ferramenta CLI `dotnet-ef`:** `10.0.12` (compatível com `Microsoft.EntityFrameworkCore.Design 10.0.12`; necessária apenas caso utilize *migrations* via CLI ou para preparar o banco de testes `runway_test`):
+  ```powershell
+  dotnet tool install --global dotnet-ef --version 10.0.12
+  ```
 - **Node.js:** `v24.19.0` (mínimo recomendado para Vite 8: `20.19+` ou `22.12+`) e **npm** `11.17.0` (`10.x+`)
-- **PostgreSQL:** `16` (mínimo recomendado: `14+`) em execução na porta `5432`
+- **PostgreSQL:** `16` (mínimo recomendado: `14+`) em execução na porta `5432`, com o cliente `psql` disponível no `PATH`
 - **Ollama:** `0.40.16` (mínimo recomendado: `0.6+`) para execução local do modelo de IA do chatbot
 
 ---
@@ -125,7 +130,7 @@ dotnet restore backend/RunWay.Api.csproj
 > **Importante — Não misturar mecanismos de criação:** Utilize **ou** `database/create.sql` **ou** `dotnet ef database update` em um banco novo. O `create.sql` já cria e popula a tabela `"__EFMigrationsHistory"` com todas as 9 *migrations* do projeto, garantindo compatibilidade total com o Entity Framework Core sem conflitos.
 
 ### Alternativa via Migrations EF Core
-Caso prefira criar o schema via EF Core (sem os dados fictícios de clientes, pedidos históricos e trocas do `seed.sql`):
+Caso prefira criar o schema via EF Core (sem os dados fictícios de clientes, pedidos históricos e trocas do `seed.sql`), certifique-se de ter a ferramenta `dotnet-ef` (`10.0.12`) instalada e execute:
 ```powershell
 dotnet ef database update --project backend
 ```
@@ -180,17 +185,19 @@ O chatbot utiliza o **Ollama** executando localmente o modelo personalizado **`r
 
 ## 8. Execução do Sistema
 
+> **Observação:** Os serviços **Ollama**, **Backend** e **Frontend** devem permanecer em execução simultaneamente. Utilize **terminais separados** para cada processo que não estiver rodando em segundo plano.
+
 1. **PostgreSQL:** certifique-se de que o serviço `postgresql-16` esteja ativo na porta `5432`.
-2. **Ollama:** inicie o servidor local (caso não esteja ativo em segundo plano):
+2. **Ollama (Terminal 1, caso não esteja ativo em segundo plano):**
    ```powershell
    ollama serve
    ```
-3. **Backend (porta `5035`):**
+3. **Backend (Terminal 2 — porta `5035`, manter aberto):**
    ```powershell
    npm run dev:backend
    ```
    - Health check: `http://localhost:5035/api/health`
-4. **Frontend (porta `5173`):**
+4. **Frontend (Terminal 3 — porta `5173`, manter aberto):**
    ```powershell
    npm run dev:frontend
    ```
@@ -207,9 +214,10 @@ Por orientação da disciplina, **não há tela de login/autenticação convenci
 
 Os testes automatizados utilizam **Cypress** sobre um banco isolado **`runway_test`** (porta backend `5036`, frontend `5174`), protegido por travas explícitas em `Program.cs` e `cypress.config.ts` para nunca contaminar o banco principal `runway`.
 
-1. **Configure os arquivos de ambiente de teste:**
+1. **Configure os arquivos e variáveis de ambiente de teste:**
    - Crie `frontend/.env.testing` com `VITE_API_URL=http://localhost:5036`.
    - Consulte [.env.testing.example](.env.testing.example) para as variáveis de terminal (`PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE=runway_test`, `CYPRESS_BASE_URL`, `CYPRESS_API_URL`).
+   - Como as variáveis de sessão do PowerShell não são compartilhadas entre janelas, **configure as variáveis necessárias em cada terminal que delas depende**, especialmente `$env:PGPASSWORD` e `$env:PGDATABASE = "runway_test"` (nos terminais do `dotnet ef`, do `npm run test:backend`, dos scripts de seed e da execução do Cypress).
 2. **Crie o banco isolado `runway_test` e aplique as migrations:**
    ```sql
    CREATE DATABASE runway_test;
@@ -280,4 +288,16 @@ Os testes automatizados utilizam **Cypress** sobre um banco isolado **`runway_te
 - **Portas ocupadas (`5035`, `5036`, `5173`, `5174`):** encerre processos anteriores de `dotnet` ou `node/vite` antes de iniciar novamente.
 - **Erro de conexão com a API no frontend:** confirme que o backend está ativo em `http://localhost:5035` e que `VITE_API_URL` corresponde à porta correta.
 - **Modelo Ollama não encontrado (`runway-qwen3-v2`):** execute `ollama serve` e confirme com `ollama list`. Caso não conste, execute `ollama create runway-qwen3-v2 -f Modelfile.v2` dentro de `scripts/ollama/`.
+- **Backend não consegue acessar o Ollama local devido a proxy (`HTTP_PROXY` / `HTTPS_PROXY`):** em ambientes com proxy configurado, o cliente HTTP do .NET pode redirecionar chamadas a `http://localhost:11434` pelo proxy e retornar erro (`403`/`503`). Para evitar o problema sem remover as configurações de proxy necessárias ao ambiente, defina `NO_PROXY` no terminal do backend antes de iniciá-lo:
+  ```powershell
+  $env:NO_PROXY = "localhost,127.0.0.1"
+  ```
 - **Erro em testes Cypress (`BLOQUEIO DE SEGURANÇA`):** verifique se `ASPNETCORE_ENVIRONMENT=Testing` e `PGDATABASE=runway_test` estão configurados e se `npm run test:backend` está rodando na porta `5036`.
+
+---
+
+## 12. Registro de Validação Prática de Reprodutibilidade
+
+Em **04/12/2026**, foi realizada uma validação prática de reprodutibilidade das instruções deste `README.md` contemplando: novo `git clone` do repositório em diretório temporário, instalação das dependências (`npm install`, `npm install --prefix frontend` e `dotnet restore`), compilação do frontend e do backend, criação e carga de bancos temporários isolados (via `database/create.sql` + `database/seed.sql` e via `dotnet ef database update`), inicialização da aplicação e verificação da integração com o PostgreSQL e com o Ollama (`runway-qwen3-v2`).
+
+> **Escopo e limitação da validação:** A validação foi executada em **ambiente isolado na mesma máquina de desenvolvimento**, com reaproveitamento de ferramentas já instaladas e caches locais existentes (npm, NuGet, binário do Ollama e arquivo `.gguf` conferido por SHA-256). Portanto, **não equivale a uma instalação realizada em outra máquina por uma pessoa externa sem pré-requisitos ou caches prévios**.
